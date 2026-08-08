@@ -1,105 +1,105 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E — 足場判定の分離と有限グリッドの廃止</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>足場判定の分離と有限グリッドの廃止</title><style>
 :root{color-scheme:dark;--bg:#101012;--panel:#18181b;--bar:#202024;--ink:#e4e4e7;--muted:#a1a1aa;--quiet:#71717a;--line:#3f3f46;--accent:#facc15;--accent-soft:rgba(250,204,21,.11);--purple:#f0abfc;--blue:#93c5fd;--green:#bef264;--orange:#fbbf24;--teal:#7dd3fc;--red:#fda4af;--allow:#86efac;--reject:#fda4af;--slide-w:min(96vw,160vh)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{margin:0;background:#09090b;color:var(--ink);font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif}.deck{padding:2vh 0 8vh}.slide{position:relative;width:var(--slide-w);aspect-ratio:16/9;margin:0 auto 3vh;padding:4.2% 4.6% 3.5%;overflow:hidden;background:var(--bg);border:1px solid #27272a;box-shadow:0 1.2rem 4rem rgba(0,0,0,.35);scroll-snap-align:start}.slide::before{content:"";position:absolute;inset:0 auto 0 0;width:.32rem;background:var(--accent)}.slide-head{display:flex;align-items:baseline;gap:1rem;height:10%;border-bottom:1px solid var(--line)}.slide h1,.slide h2,.slide h3,.slide p{margin-top:0}.slide h1{font-size:clamp(2rem,4.1vw,4.6rem);line-height:1.14}.slide h2{margin-bottom:.6rem;font-size:clamp(1.25rem,2.25vw,2.55rem);line-height:1.15}.slide h3{margin-bottom:.45rem;color:#fafafa;font-size:clamp(.88rem,1.22vw,1.35rem)}.slide p,.slide li,.slide td,.slide th{font-size:clamp(.72rem,1.05vw,1.12rem);line-height:1.58}.slide-body{height:82%;padding-top:2.1%;min-height:0}.kicker,.eyebrow{color:var(--accent);font-size:clamp(.62rem,.8vw,.82rem);font-weight:700;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}footer{position:absolute;left:4.6%;right:4.6%;bottom:2.1%;display:flex;justify-content:space-between;color:var(--quiet);font:500 clamp(.55rem,.72vw,.74rem)/1 ui-monospace,Consolas,monospace}.cover{display:flex;flex-direction:column;justify-content:center}.cover-mark{position:absolute;right:5%;top:7%;color:#27272a;font:700 clamp(8rem,22vw,22rem)/1 ui-monospace,Consolas,monospace}.cover-copy{position:relative;max-width:76%}.cover-copy>p:last-child{color:var(--muted);font-size:clamp(1rem,1.7vw,1.8rem)}.cover-meta{position:absolute;left:4.6%;right:4.6%;bottom:8%;display:flex;gap:2rem;color:var(--muted);font:500 clamp(.65rem,.9vw,.95rem)/1.3 ui-monospace,Consolas,monospace}.lead{font-size:clamp(1rem,1.65vw,1.75rem)!important;line-height:1.5!important}.bullet-list,.number-list{display:grid;gap:.7rem;margin:.9rem 0 0;padding-left:1.35rem}.bullet-list li::marker,.number-list li::marker{color:var(--accent)}.split{display:grid;grid-template-columns:1.35fr .65fr;gap:4%;height:100%}.callout{align-self:start;padding:1.3rem;border-left:4px solid var(--line);background:var(--panel)}.callout.allow{border-color:var(--allow)}.callout.reject{border-color:var(--reject)}.callout strong{display:block;margin-bottom:.7rem;color:#fff}.table-wrap{height:100%;overflow:hidden}.data-table{width:100%;border-collapse:collapse}.data-table th{padding:.65rem .8rem;color:#fff;text-align:left;border-bottom:2px solid var(--accent)}.data-table td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid var(--line)}.data-table td:nth-child(2){color:var(--accent)}.flow-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-content:center;height:100%}.flow-node{position:relative;padding:1rem;border-top:3px solid var(--accent);background:var(--panel)}.flow-node span{position:absolute;right:.65rem;top:.35rem;color:var(--quiet);font:700 1.6rem/1 ui-monospace,monospace}.flow-node p{margin-bottom:0;color:var(--muted)}.flow-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;height:100%;align-content:center}.flow-detail-grid>div{padding:1.2rem;border-top:3px solid var(--blue);background:var(--panel)}.flow-detail-grid .failure{grid-column:1/-1;border-color:var(--reject)}.scenario-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:0;list-style:none;align-content:center;height:100%}.scenario-steps li{position:relative;padding:1rem 1rem 1rem 2.7rem;border-top:2px solid var(--accent);background:var(--panel)}.scenario-steps li span{position:absolute;left:.75rem;top:.85rem;color:var(--accent);font-weight:700}.scenario-steps li p{margin:0}.file-intro{display:flex;flex-direction:column;justify-content:center;height:100%}.path{color:var(--accent);font-family:ui-monospace,Consolas,monospace}.file-intro dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.file-intro dl div{padding:1rem;border-top:2px solid var(--line);background:var(--panel)}.file-intro dt{color:var(--muted)}.file-intro dd{margin:.4rem 0 0}.code-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(18rem,.92fr);gap:1.4%;height:100%;min-height:0}.code-pane{min-width:0;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.22)}.code-caption{display:flex;justify-content:space-between;gap:1rem;padding:.48rem .72rem;color:var(--muted);background:var(--bar);border-bottom:1px solid var(--line);font:500 clamp(.52rem,.7vw,.72rem)/1.2 ui-monospace,Consolas,monospace}.code{margin:0;padding:.45rem 0;color:var(--ink);white-space:pre;overflow:hidden;font:400 clamp(.56rem,.77vw,.8rem)/1.42 "Cascadia Mono",Consolas,monospace;tab-size:4}.code-line{display:grid;grid-template-columns:3.2rem minmax(0,1fr);min-height:1.42em;padding:0 .45rem}.line-no{padding-right:.75rem;color:var(--quiet);text-align:right;user-select:none}.line-src{min-width:0}.code-line.is-focus{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}.tok-keyword{color:var(--purple);font-weight:600}.tok-function{color:var(--blue)}.tok-type{color:var(--teal)}.tok-comment{color:#a3a3a3}.tok-string{color:var(--green)}.tok-literal,.tok-number{color:var(--orange)}.explain-pane{display:flex;flex-direction:column;gap:.65rem;min-width:0;overflow:hidden}.explain-pane>div{padding:.72rem .82rem;border-left:3px solid var(--line);background:var(--panel)}.explain-pane>div:first-child{border-color:var(--accent)}.explain-pane h3{font-size:clamp(.7rem,.9vw,.92rem)}.explain-pane p,.explain-pane li{margin-bottom:0;font-size:clamp(.56rem,.74vw,.76rem);line-height:1.42}.compact-list{display:grid;gap:.18rem;margin:0;padding-left:1rem}.compact-list li::marker{color:var(--accent)}.mono-wrap{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.number-list{counter-reset:item;list-style:none;padding:0}.number-list li{position:relative;padding:.8rem 1rem .8rem 3.2rem;border-bottom:1px solid var(--line)}.number-list li::before{counter-increment:item;content:counter(item);position:absolute;left:.8rem;color:var(--accent);font:700 1.35rem/1 ui-monospace,monospace}.hero-sentence{max-width:90%;font-size:clamp(1.15rem,2.1vw,2.25rem)!important;line-height:1.55!important}.summary-counts{display:flex;gap:3rem;margin-top:2rem}.summary-counts div{display:flex;flex-direction:column}.summary-counts strong{color:var(--accent);font:700 clamp(2rem,4vw,4.5rem)/1 ui-monospace,monospace}.summary-counts span{color:var(--muted)}.check-list{display:grid;gap:.65rem;margin:0;padding-left:1.5rem}.check-list li{padding:.5rem .75rem;border-bottom:1px solid var(--line)}.check-list li::marker{color:var(--accent);font-weight:700}.source-list{columns:2;column-gap:2rem}.source-list p{break-inside:avoid;padding-bottom:.65rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.nav{position:fixed;z-index:20;left:.6rem;top:50%;display:flex;flex-direction:column;gap:.4rem;transform:translateY(-50%)}.nav button{width:2.2rem;height:2.2rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.35rem;cursor:pointer}.nav button:hover,.nav button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}.progress{position:fixed;z-index:21;left:0;top:0;height:3px;width:0;background:var(--accent)}
 @media(max-width:900px){:root{--slide-w:100%}html{scroll-snap-type:none}.deck{padding:0}.slide{aspect-ratio:auto;min-height:100vh;margin:0;padding:4.5rem 1.2rem 3.4rem;overflow:visible}.slide-head{height:auto;align-items:flex-start;flex-direction:column;gap:.25rem}.slide-body{height:auto;min-height:75vh}.split,.code-layout,.flow-detail-grid{grid-template-columns:1fr}.code-layout{gap:1rem}.code-pane{height:auto}.code{overflow-x:auto}.explain-pane{overflow:visible}.flow-overview,.scenario-steps{grid-template-columns:1fr}.file-intro dl{grid-template-columns:1fr}.source-list{columns:1}.nav{left:auto;right:.5rem;top:.5rem;transform:none;flex-direction:row}.cover-copy{max-width:100%}.cover-mark{opacity:.3}.cover-meta{position:static;flex-direction:column;gap:.4rem;margin-top:2rem}.flow-detail-grid .failure{grid-column:auto}}
 </style></head><body><div class="progress" aria-hidden="true"></div><nav class="nav" aria-label="スライド操作"><button type="button" data-home aria-label="先頭">⌂</button><button type="button" data-prev aria-label="前へ">↑</button><button type="button" data-next aria-label="次へ">↓</button></nav><main class="deck"><section class="slide cover" data-title="足場判定の分離と有限グリッドの廃止">
-    <div class="cover-mark">E</div>
+    <div class="cover-mark">機能解説</div>
     <div class="cover-copy"><p class="eyebrow">THREE HERO / FEATURE DEEP DIVE</p><h1>足場判定の分離と有限グリッドの廃止</h1><p>存在する床と歩ける床を区別する</p></div>
     <div class="cover-meta"><span>be793f9 + 40b9b50</span><span>初見向け全面改訂版</span><span>Graphite code theme</span></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">001 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">001 / 060</span></footer>
   </section>
 <section class="slide slide-statement" data-title="このデッキで理解できること">
-    <header class="slide-head"><span class="kicker">E / 導入</span><h2>このデッキで理解できること</h2></header>
+    <header class="slide-head"><span class="kicker">導入</span><h2>このデッキで理解できること</h2></header>
     <div class="slide-body"><p class="lead">セルにGroundが存在することと、Playerが歩行可能であることを別の問いとして表現し、有限グリッド依存を除いた理由を理解する。</p><ul class="bullet-list"><li>変更前に何が不足していたか</li><li>どのファイルが、どの種類の関係で連携するか</li><li>利用者操作から状態変更・通知・終了までの順序</li><li>実コードの各範囲が前後の処理へどう接続するか</li><li>失敗時にどこで止まり、何を変更しないか</li></ul></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">002 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">002 / 060</span></footer>
   </section>
 <section class="slide slide-split" data-title="変更前に起きていた問題">
-    <header class="slide-head"><span class="kicker">E / 変更前</span><h2>変更前に起きていた問題</h2></header>
+    <header class="slide-head"><span class="kicker">変更前</span><h2>変更前に起きていた問題</h2></header>
     <div class="slide-body"><div class="split"><div><h3>構造上の問題</h3><ul class="bullet-list"><li>groundの存在だけで歩行可能とみなすと、通過用・演出用Groundを区別できない。</li><li>null判定の向きが逆転した箇所では、床が無い場所を歩行可能と判定する危険があった。</li><li>width/depthをデータ境界として使うと、疎な3Dセルを任意座標へ拡張できない。</li></ul></div><div class="callout reject"><strong>読み解く基準</strong><p>単なるコード追加ではなく、入力・データ・表示の不一致をどこで解消したかを見る。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">003 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">003 / 060</span></footer>
   </section>
 <section class="slide slide-split" data-title="変更後に成立した状態">
-    <header class="slide-head"><span class="kicker">E / 変更後</span><h2>変更後に成立した状態</h2></header>
+    <header class="slide-head"><span class="kicker">変更後</span><h2>変更後に成立した状態</h2></header>
     <div class="slide-body"><div class="split"><div><h3>新しい責務分担</h3><ul class="bullet-list"><li>HasGroundは存在、HasWalkableGroundは存在かつWalkableという別APIになる。</li><li>GroundBaseが歩行可否を公開し、セル側がComponentの意味を問い合わせる。</li><li>StageDataの旧width/depthはObsoleteとHideInInspectorで互換性を残しながら降格する。</li><li>PlayerControllerは歩行可・非歩行床・床無しを3分岐で扱う。</li></ul></div><div class="callout allow"><strong>完了条件</strong><p>同じ操作に対して、UI表示・編集データ・保存検証が同じ結論へ到達する。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">004 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">004 / 060</span></footer>
   </section>
 <section class="slide slide-table" data-title="用語を先に揃える">
-    <header class="slide-head"><span class="kicker">E / 用語</span><h2>用語を先に揃える</h2></header>
+    <header class="slide-head"><span class="kicker">用語</span><h2>用語を先に揃える</h2></header>
     <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>用語</th><th>このデッキでの意味</th></tr></thead><tbody><tr><td>HasGround</td><td>Ground参照が存在するかだけを答える。</td></tr><tr><td>HasWalkableGround</td><td>Groundが存在し、かつGroundBaseの設定が歩行可能かを答える。</td></tr><tr><td>Sparse Cells</td><td>連続配列ではなく、実際に内容がある座標だけを保存するセル表現。</td></tr><tr><td>Obsolete</td><td>既存データとの互換性を残しつつ、新規コードからの使用を警告する属性。</td></tr><tr><td>床無し進入</td><td>Warpなど進入時処理のため、単純な通行拒否にしない特殊分岐。</td></tr></tbody></table></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">005 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">005 / 060</span></footer>
   </section>
 <section class="slide slide-table" data-title="ファイル・クラス間の関係">
-    <header class="slide-head"><span class="kicker">E / 全体構造</span><h2>ファイル・クラス間の関係</h2></header>
+    <header class="slide-head"><span class="kicker">全体構造</span><h2>ファイル・クラス間の関係</h2></header>
     <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>対象</th><th>関係</th><th>相手</th><th>意味</th></tr></thead><tbody><tr><td>StageCell</td><td>フィールドとして保持</td><td>GroundBase</td><td>存在とWalkable設定を組み合わせて判定する。</td></tr><tr><td>StageManager</td><td>メソッド呼び出し</td><td>StageCell.HasWalkableGround</td><td>移動先・下方セルの足場判定に使用する。</td></tr><tr><td>PlayerController</td><td>メソッド呼び出し</td><td>StageManager</td><td>歩行可・非歩行床・床無しの3状態を問い合わせる。</td></tr><tr><td>StageData</td><td>コレクションとして保持</td><td>CellData</td><td>有限width/depthではなく座標付きセルを疎に保存する。</td></tr></tbody></table></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">006 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">006 / 060</span></footer>
   </section>
 <section class="slide slide-flow" data-title="操作から完了までの全体フロー">
-    <header class="slide-head"><span class="kicker">E / 処理フロー</span><h2>操作から完了までの全体フロー</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>操作から完了までの全体フロー</h2></header>
     <div class="slide-body"><div class="flow-overview"><div class="flow-node"><span>1</span><strong>PlayerController</strong><p>次のセルへ進もうとする</p></div><div class="flow-node"><span>2</span><strong>StageManager</strong><p>StageCellを取得</p></div><div class="flow-node"><span>3</span><strong>StageCell</strong><p>Ground参照を確認</p></div><div class="flow-node"><span>4</span><strong>PlayerController</strong><p>歩行可能なら移動</p></div><div class="flow-node"><span>5</span><strong>PlayerController</strong><p>床はあるが非歩行なら停止</p></div><div class="flow-node"><span>6</span><strong>PlayerController</strong><p>床が無ければ特殊進入</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">007 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">007 / 060</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="1. PlayerController — 次のセルへ進もうとする">
-    <header class="slide-head"><span class="kicker">E / 処理フロー</span><h2>1. PlayerController — 次のセルへ進もうとする</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>1. PlayerController — 次のセルへ進もうとする</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>StageManagerへ移動先のGround状態を問い合わせる。</p></div><div><h3>状態変更・出力</h3><p>3状態を判別</p></div><div class="failure"><h3>失敗時・例外時</h3><p>問い合わせ不能なら安全側の既定動作を選ぶ。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">008 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">008 / 060</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="2. StageManager — StageCellを取得">
-    <header class="slide-head"><span class="kicker">E / 処理フロー</span><h2>2. StageManager — StageCellを取得</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>2. StageManager — StageCellを取得</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>座標から実体セルを検索する。</p></div><div><h3>状態変更・出力</h3><p>HasWalkableGroundを呼ぶ</p></div><div class="failure"><h3>失敗時・例外時</h3><p>セル無しはGround無しとして扱う。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">009 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">009 / 060</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="3. StageCell — Ground参照を確認">
-    <header class="slide-head"><span class="kicker">E / 処理フロー</span><h2>3. StageCell — Ground参照を確認</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>3. StageCell — Ground参照を確認</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>nullなら存在しない、存在すればGroundBaseへWalkableを問い合わせる。</p></div><div><h3>状態変更・出力</h3><p>boolを返す</p></div><div class="failure"><h3>失敗時・例外時</h3><p>存在判定と意味判定を短絡評価する。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">010 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">010 / 060</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="4. PlayerController — 歩行可能なら移動">
-    <header class="slide-head"><span class="kicker">E / 処理フロー</span><h2>4. PlayerController — 歩行可能なら移動</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>4. PlayerController — 歩行可能なら移動</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>通常のセル遷移を続ける。</p></div><div><h3>状態変更・出力</h3><p>位置と向きを更新</p></div><div class="failure"><h3>失敗時・例外時</h3><p>下方足場も別APIで確認する。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">011 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">011 / 060</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="5. PlayerController — 床はあるが非歩行なら停止">
-    <header class="slide-head"><span class="kicker">E / 処理フロー</span><h2>5. PlayerController — 床はあるが非歩行なら停止</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>5. PlayerController — 床はあるが非歩行なら停止</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>壁・障害床として進入を拒否する。</p></div><div><h3>状態変更・出力</h3><p>現在セルを維持</p></div><div class="failure"><h3>失敗時・例外時</h3><p>Gimmick進入処理は発火しない。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">012 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">012 / 060</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="6. PlayerController — 床が無ければ特殊進入">
-    <header class="slide-head"><span class="kicker">E / 処理フロー</span><h2>6. PlayerController — 床が無ければ特殊進入</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>6. PlayerController — 床が無ければ特殊進入</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>Warp等が受け取れるよう進入イベント経路を残す。</p></div><div><h3>状態変更・出力</h3><p>Gimmickが結果を決める</p></div><div class="failure"><h3>失敗時・例外時</h3><p>処理されなければ落下・停止など既存規則へ従う。</p></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">013 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">013 / 060</span></footer>
   </section>
 <section class="slide slide-table" data-title="関連ファイルの責務">
-    <header class="slide-head"><span class="kicker">E / ファイル一覧</span><h2>関連ファイルの責務</h2></header>
+    <header class="slide-head"><span class="kicker">ファイル一覧</span><h2>関連ファイルの責務</h2></header>
     <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>ファイル</th><th>基準</th><th>責務</th></tr></thead><tbody><tr><td>StageCell.cs</td><td>be793f9</td><td>Groundの存在判定と歩行可否判定を別メソッドとして公開する。</td></tr><tr><td>GroundBase.cs</td><td>be793f9</td><td>各Groundが歩行可能かを表す設定を提供する。</td></tr><tr><td>StageManager.cs</td><td>be793f9</td><td>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</td></tr><tr><td>StageData.cs</td><td>be793f9</td><td>旧有限サイズフィールドを降格し、疎なセルを正本にする。</td></tr><tr><td>StageDataSpatialUtility.cs</td><td>be793f9</td><td>疎なセル集合に対する範囲・個数・検索処理を提供する。</td></tr><tr><td>PlayerController.cs</td><td>40b9b50</td><td>新しい足場判定を実際の移動3分岐へ接続する。</td></tr></tbody></table></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">014 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">014 / 060</span></footer>
   </section>
 <section class="slide slide-scenario" data-title="具体例 1 — 通常床へ進む">
-    <header class="slide-head"><span class="kicker">E / 具体例</span><h2>具体例 1 — 通常床へ進む</h2></header>
+    <header class="slide-head"><span class="kicker">具体例</span><h2>具体例 1 — 通常床へ進む</h2></header>
     <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>Ground参照あり</p></li><li><span>2</span><p>Walkable=true</p></li><li><span>3</span><p>HasWalkableGround=true</p></li><li><span>4</span><p>Playerが次セルへ移動</p></li></ol></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">015 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">015 / 060</span></footer>
   </section>
 <section class="slide slide-scenario" data-title="具体例 2 — 歩けない床へ進む">
-    <header class="slide-head"><span class="kicker">E / 具体例</span><h2>具体例 2 — 歩けない床へ進む</h2></header>
+    <header class="slide-head"><span class="kicker">具体例</span><h2>具体例 2 — 歩けない床へ進む</h2></header>
     <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>Ground参照あり</p></li><li><span>2</span><p>Walkable=false</p></li><li><span>3</span><p>存在と歩行可否を区別</p></li><li><span>4</span><p>Playerは現在位置で停止</p></li></ol></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">016 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">016 / 060</span></footer>
   </section>
 <section class="slide slide-scenario" data-title="具体例 3 — 床のないWarpセルへ進む">
-    <header class="slide-head"><span class="kicker">E / 具体例</span><h2>具体例 3 — 床のないWarpセルへ進む</h2></header>
+    <header class="slide-head"><span class="kicker">具体例</span><h2>具体例 3 — 床のないWarpセルへ進む</h2></header>
     <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>Ground参照なし</p></li><li><span>2</span><p>通常歩行ではない</p></li><li><span>3</span><p>進入Gimmick処理を許可</p></li><li><span>4</span><p>Warpが移動先を変更</p></li></ol></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">017 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">017 / 060</span></footer>
   </section>
 <section class="slide slide-pitfalls" data-title="実装を読むときの注意点">
-    <header class="slide-head"><span class="kicker">E / 注意点</span><h2>実装を読むときの注意点</h2></header>
+    <header class="slide-head"><span class="kicker">注意点</span><h2>実装を読むときの注意点</h2></header>
     <div class="slide-body"><ul class="number-list"><li>HasGroundをHasWalkableGroundの代わりに使わない。存在と意味が再び混ざる。</li><li>ground != null &amp;&amp; ground.IsWalkableの短絡順を崩さない。null参照を避けるため。</li><li>旧width/depthを即削除しない。既存シリアライズデータの読み込み互換性がある。</li><li>床無しを常に移動拒否にしない。Warp進入など既存ゲームルールを壊す。</li></ul></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">018 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">018 / 060</span></footer>
   </section>
 <section class="slide slide-file" data-title="StageCell.cs">
-    <header class="slide-head"><span class="kicker">E / be793f9</span><h2>StageCell.cs</h2></header>
+    <header class="slide-head"><span class="kicker">be793f9</span><h2>StageCell.cs</h2></header>
     <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/StageCell.cs</p><p class="lead">Groundの存在判定と歩行可否判定を別メソッドとして公開する。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>3 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">019 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">019 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageCell.cs L18–26">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageCell.cs L18–26</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageCell.cs L18–26</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageCell.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">18</span><span class="line-src">    <span class="tok-comment">// x/z は平面位置、y はフロア番号として扱う。</span></span></span>
 <span class="code-line"><span class="line-no">19</span><span class="line-src">    [<span class="tok-type">SerializeField</span>] <span class="tok-keyword">private</span> <span class="tok-type">Vector3Int</span> gridPosition;</span></span>
 <span class="code-line"><span class="line-no">20</span><span class="line-src">&nbsp;</span></span>
@@ -109,10 +109,10 @@
 <span class="code-line"><span class="line-no">24</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">25</span><span class="line-src">    <span class="tok-comment">// このセルで発火するギミック一覧。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">26</span><span class="line-src">    <span class="tok-comment">// Refresh() で子階層から集め直し、Priority 昇順に並べる。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>x/z は平面位置、y はフロア番号として扱う。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Refresh</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Groundの存在判定と歩行可否判定を別メソッドとして公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">020 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">020 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageCell.cs L45–61">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageCell.cs L45–61</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageCell.cs L45–61</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageCell.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">45</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
 <span class="code-line"><span class="line-no">46</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-type">IReadOnlyList</span>&lt;<span class="tok-type">GimmickBase</span>&gt; <span class="tok-type">Gimmicks</span> =&gt; gimmicks;</span></span>
 <span class="code-line"><span class="line-no">47</span><span class="line-src">&nbsp;</span></span>
@@ -130,20 +130,20 @@
 <span class="code-line"><span class="line-no">59</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">60</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
 <span class="code-line"><span class="line-no">61</span><span class="line-src">    <span class="tok-comment">/// このセルから dir 方向へ出られるかどうか。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;/summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Groundの存在判定と歩行可否判定を別メソッドとして公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">021 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">021 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageCell.cs L62–62">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageCell.cs L62–62</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageCell.cs L62–62</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageCell.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">62</span><span class="line-src">    <span class="tok-comment">/// セル上のギミックに問い合わせ（pull）、1つでも BlocksExit を返せば不可。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>セル上のギミックに問い合わせ（pull）、1つでも BlocksExit を返せば不可。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Groundの存在判定と歩行可否判定を別メソッドとして公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">022 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">022 / 060</span></footer>
   </section>
 <section class="slide slide-file" data-title="GroundBase.cs">
-    <header class="slide-head"><span class="kicker">E / be793f9</span><h2>GroundBase.cs</h2></header>
+    <header class="slide-head"><span class="kicker">be793f9</span><h2>GroundBase.cs</h2></header>
     <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/GroundBase.cs</p><p class="lead">各Groundが歩行可能かを表す設定を提供する。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>1 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">023 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">023 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="GroundBase.cs L18–26">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>GroundBase.cs L18–26</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GroundBase.cs L18–26</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GroundBase.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">18</span><span class="line-src">    [<span class="tok-type">SerializeField</span>] <span class="tok-keyword">private</span> <span class="tok-keyword">bool</span> isWalkable = <span class="tok-literal">true</span>;</span></span>
 <span class="code-line"><span class="line-no">19</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">20</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
@@ -153,15 +153,15 @@
 <span class="code-line"><span class="line-no">24</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-keyword">bool</span> <span class="tok-type">IsWalkable</span> =&gt; isWalkable;</span></span>
 <span class="code-line"><span class="line-no">25</span><span class="line-src">}</span></span>
 <span class="code-line"><span class="line-no">26</span><span class="line-src">}</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>各Groundが歩行可能かを表す設定を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">024 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">024 / 060</span></footer>
   </section>
 <section class="slide slide-file" data-title="StageManager.cs">
-    <header class="slide-head"><span class="kicker">E / be793f9</span><h2>StageManager.cs</h2></header>
+    <header class="slide-head"><span class="kicker">be793f9</span><h2>StageManager.cs</h2></header>
     <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</p><p class="lead">セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>7 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">025 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">025 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageManager.cs L21–29 — class StageManager">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageManager.cs L21–29 — class StageManager</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageManager.cs L21–29 — class StageManager</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">21</span><span class="line-src"><span class="tok-keyword">public</span> <span class="tok-keyword">class</span> <span class="tok-type">StageManager</span> : <span class="tok-type">MonoBehaviour</span></span></span>
 <span class="code-line"><span class="line-no">22</span><span class="line-src">{</span></span>
 <span class="code-line is-focus"><span class="line-no">23</span><span class="line-src">    <span class="tok-comment">// 1マスあたりの X/Z 方向のワールドサイズ。</span></span></span>
@@ -171,10 +171,10 @@
 <span class="code-line"><span class="line-no">27</span><span class="line-src">    [<span class="tok-type">SerializeField</span>] <span class="tok-keyword">private</span> <span class="tok-keyword">float</span> floorHeight = <span class="tok-number">3.0f</span>;</span></span>
 <span class="code-line"><span class="line-no">28</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">29</span><span class="line-src">    <span class="tok-comment">// グリッド座標 (0,0,0) に対応するワールド座標。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>1マスあたりの X/Z 方向のワールドサイズ。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">026 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">026 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageManager.cs L44–52">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageManager.cs L44–52</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageManager.cs L44–52</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">44</span><span class="line-src">    <span class="tok-comment">// RebuildCells() でシーン上の StageCell を走査して作り直す。</span></span></span>
 <span class="code-line"><span class="line-no">45</span><span class="line-src">    <span class="tok-keyword">private</span> <span class="tok-keyword">readonly</span> <span class="tok-type">Dictionary</span>&lt;<span class="tok-type">Vector3Int</span>, <span class="tok-type">StageCell</span>&gt; cellsByPosition =</span></span>
 <span class="code-line"><span class="line-no">46</span><span class="line-src">        <span class="tok-keyword">new</span> <span class="tok-type">Dictionary</span>&lt;<span class="tok-type">Vector3Int</span>, <span class="tok-type">StageCell</span>&gt;();</span></span>
@@ -184,10 +184,10 @@
 <span class="code-line"><span class="line-no">50</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-type">Vector3</span> <span class="tok-type">GridOrigin</span> =&gt; gridOrigin;</span></span>
 <span class="code-line"><span class="line-no">51</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-type">Transform</span> <span class="tok-type">CellsRoot</span> =&gt; cellsRoot;</span></span>
 <span class="code-line"><span class="line-no">52</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-type">Transform</span> <span class="tok-type">PlayersRoot</span> =&gt; playersRoot;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>RebuildCells() でシーン上の StageCell を走査して作り直す。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>後続処理で共有する結果・状態・描画データを生成する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">RebuildCells</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">027 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">027 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageManager.cs L61–77 — OnValidate()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageManager.cs L61–77 — OnValidate()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageManager.cs L61–77 — OnValidate()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">61</span><span class="line-src">    <span class="tok-comment">// Inspectorで値をいじった瞬間に呼ばれるエディタ用メソッド。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">62</span><span class="line-src">    <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">OnValidate</span>()</span></span>
 <span class="code-line"><span class="line-no">63</span><span class="line-src">    {</span></span>
@@ -205,10 +205,10 @@
 <span class="code-line is-focus"><span class="line-no">75</span><span class="line-src">        <span class="tok-keyword">return</span> gridHeight * floorHeight;</span></span>
 <span class="code-line"><span class="line-no">76</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">77</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Inspectorで値をいじった瞬間に呼ばれるエディタ用メソッド。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">OnValidate → Max → GetGridHeightY</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>cellSize = Mathf.Max(0.01f, cellSize);</li><li>floorHeight = Mathf.Max(0.01f, floorHeight);</li><li>return gridHeight * floorHeight;</li></ul></div><div><h3>前後との関係</h3><p>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">028 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">028 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageManager.cs L78–90 — GridToWorld()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageManager.cs L78–90 — GridToWorld()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageManager.cs L78–90 — GridToWorld()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">78</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
 <span class="code-line is-focus"><span class="line-no">79</span><span class="line-src">    <span class="tok-comment">/// グリッド座標をワールド座標へ変換する。</span></span></span>
 <span class="code-line"><span class="line-no">80</span><span class="line-src">    <span class="tok-comment">/// x/z は cellSize、y は floorHeight を使って gridOrigin からの位置を求める。</span></span></span>
@@ -222,10 +222,10 @@
 <span class="code-line"><span class="line-no">88</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">89</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">90</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>後続処理で共有する結果・状態・描画データを生成する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">GridToWorld → Vector3 → GetGridHeightY</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return gridOrigin + new Vector3(</li></ul></div><div><h3>前後との関係</h3><p>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">029 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">029 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageManager.cs L144–160 — HasWalkableGroundBelow()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageManager.cs L144–160 — HasWalkableGroundBelow()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageManager.cs L144–160 — HasWalkableGroundBelow()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">144</span><span class="line-src">    {</span></span>
 <span class="code-line"><span class="line-no">145</span><span class="line-src">        <span class="tok-keyword">return</span> cellsByPosition.<span class="tok-function">TryGetValue</span>(gridPosition, <span class="tok-keyword">out</span> cell);</span></span>
 <span class="code-line"><span class="line-no">146</span><span class="line-src">    }</span></span>
@@ -243,10 +243,10 @@
 <span class="code-line"><span class="line-no">158</span><span class="line-src">    {</span></span>
 <span class="code-line"><span class="line-no">159</span><span class="line-src">        <span class="tok-comment">// 0以下では「下方」の意味が成立しないため、呼び出し側の誤用を安全にfalseへ倒す。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">160</span><span class="line-src">        <span class="tok-keyword">if</span> (minimumDrop &lt; <span class="tok-number">1</span>)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">TryGetValue → HasWalkableGroundBelow</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return cellsByPosition.TryGetValue(gridPosition, out cell);</li></ul></div><div><h3>前後との関係</h3><p>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">030 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">030 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageManager.cs L161–177">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageManager.cs L161–177</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageManager.cs L161–177</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">161</span><span class="line-src">            <span class="tok-keyword">return</span> <span class="tok-literal">false</span>;</span></span>
 <span class="code-line"><span class="line-no">162</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">163</span><span class="line-src">        <span class="tok-comment">// int最小値付近でも減算をオーバーフローさせないよう、比較境界はlongで求める。</span></span></span>
@@ -264,10 +264,10 @@
 <span class="code-line"><span class="line-no">175</span><span class="line-src">                <span class="tok-keyword">continue</span>;</span></span>
 <span class="code-line"><span class="line-no">176</span><span class="line-src">            }</span></span>
 <span class="code-line"><span class="line-no">177</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>int最小値付近でも減算をオーバーフローさせないよう、比較境界はlongで求める。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>対象コレクションまたは入力状態を順に走査する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return false;</li></ul></div><div><h3>前後との関係</h3><p>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">031 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">031 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageManager.cs L178–191">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageManager.cs L178–191</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageManager.cs L178–191</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">178</span><span class="line-src">            <span class="tok-comment">// StageCellの存在ではなくGroundの存在と歩行可否を確認し、</span></span></span>
 <span class="code-line is-focus"><span class="line-no">179</span><span class="line-src">            <span class="tok-comment">// TerrainなしGimmickセルを深い段差の着地点として扱わない。</span></span></span>
 <span class="code-line"><span class="line-no">180</span><span class="line-src">            <span class="tok-type">StageCell</span> cell = pair.<span class="tok-type">Value</span>;</span></span>
@@ -282,15 +282,15 @@
 <span class="code-line"><span class="line-no">189</span><span class="line-src">    <span class="tok-comment">/// StageDirection をキャラクターの Y 軸回転へ変換する。</span></span></span>
 <span class="code-line"><span class="line-no">190</span><span class="line-src">    <span class="tok-comment">/// 実装は StageDirectionUtil に集約（既存呼び出しの互換のために残すラッパー）。</span></span></span>
 <span class="code-line"><span class="line-no">191</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>StageCellの存在ではなくGroundの存在と歩行可否を確認し、</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return true;</li><li>return false;</li></ul></div><div><h3>前後との関係</h3><p>セル検索と上下方向の足場問い合わせをゲーム側へ公開する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">032 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">032 / 060</span></footer>
   </section>
 <section class="slide slide-file" data-title="StageData.cs">
-    <header class="slide-head"><span class="kicker">E / be793f9</span><h2>StageData.cs</h2></header>
+    <header class="slide-head"><span class="kicker">be793f9</span><h2>StageData.cs</h2></header>
     <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageData.cs</p><p class="lead">旧有限サイズフィールドを降格し、疎なセルを正本にする。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>3 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">033 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">033 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageData.cs L54–70">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageData.cs L54–70</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageData.cs L54–70</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageData.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">54</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">55</span><span class="line-src">        <span class="tok-comment">// 1マスあたりの X/Z ワールドサイズ。</span></span></span>
 <span class="code-line"><span class="line-no">56</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-keyword">float</span> cellSize = <span class="tok-number">2f</span>;</span></span>
@@ -308,10 +308,10 @@
 <span class="code-line"><span class="line-no">68</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-type">Vector3</span> gridOrigin;</span></span>
 <span class="code-line"><span class="line-no">69</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">70</span><span class="line-src">        <span class="tok-comment">// Version 2 JSONの旧有限グリッド範囲。Phase 5では表示・配置・削除判定に使用しない。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>1マスあたりの X/Z ワールドサイズ。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Obsolete</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>旧有限サイズフィールドを降格し、疎なセルを正本にする。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">034 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">034 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageData.cs L71–81">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageData.cs L71–81</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageData.cs L71–81</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageData.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">71</span><span class="line-src">        [<span class="tok-type">System</span>.<span class="tok-function">Obsolete</span>(<span class="tok-string">&quot;Version 2互換専用です。表示範囲は配置済みセルから導出してください。&quot;</span>)]</span></span>
 <span class="code-line is-focus"><span class="line-no">72</span><span class="line-src">        [<span class="tok-type">HideInInspector</span>]</span></span>
 <span class="code-line"><span class="line-no">73</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-type">Vector2Int</span> gridMin;</span></span>
@@ -323,10 +323,10 @@
 <span class="code-line"><span class="line-no">79</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">80</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">81</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>gridMinと対になるVersion 2互換専用の最大X/Z座標。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Obsolete</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>旧有限サイズフィールドを降格し、疎なセルを正本にする。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">035 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">035 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageData.cs L146–154 — class CellData">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageData.cs L146–154 — class CellData</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageData.cs L146–154 — class CellData</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageData.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">146</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
 <span class="code-line"><span class="line-no">147</span><span class="line-src">    [<span class="tok-type">System</span>.<span class="tok-type">Serializable</span>]</span></span>
 <span class="code-line is-focus"><span class="line-no">148</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-keyword">sealed</span> <span class="tok-keyword">class</span> <span class="tok-type">CellData</span></span></span>
@@ -336,15 +336,15 @@
 <span class="code-line"><span class="line-no">152</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">153</span><span class="line-src">        <span class="tok-comment">// セルを占有する基礎地形。Terrain は同じセルに複数存在すると</span></span></span>
 <span class="code-line is-focus"><span class="line-no">154</span><span class="line-src">        <span class="tok-comment">// 「どの地形がセルの床なのか」が不明になるため、リストではなく単一参照で保持する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;/summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>旧有限サイズフィールドを降格し、疎なセルを正本にする。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">036 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">036 / 060</span></footer>
   </section>
 <section class="slide slide-file" data-title="StageDataSpatialUtility.cs">
-    <header class="slide-head"><span class="kicker">E / be793f9</span><h2>StageDataSpatialUtility.cs</h2></header>
+    <header class="slide-head"><span class="kicker">be793f9</span><h2>StageDataSpatialUtility.cs</h2></header>
     <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</p><p class="lead">疎なセル集合に対する範囲・個数・検索処理を提供する。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>11 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">037 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">037 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L3–11">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L3–11</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L3–11</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">3</span><span class="line-src"><span class="tok-comment">// Stage  : Ichimura / StageDataの3D空間情報</span></span></span>
 <span class="code-line is-focus"><span class="line-no">4</span><span class="line-src"><span class="tok-comment">// ================================================================</span></span></span>
 <span class="code-line is-focus"><span class="line-no">5</span><span class="line-src"><span class="tok-comment">//</span></span></span>
@@ -354,10 +354,10 @@
 <span class="code-line"><span class="line-no">9</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">10</span><span class="line-src"><span class="tok-keyword">using</span> <span class="tok-type">System</span>.<span class="tok-type">Collections</span>.<span class="tok-type">Generic</span>;</span></span>
 <span class="code-line"><span class="line-no">11</span><span class="line-src"><span class="tok-keyword">using</span> <span class="tok-type">UnityEngine</span>;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Stage  : Ichimura / StageDataの3D空間情報</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">038 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">038 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L23–39 — HasAnyPlacement()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L23–39 — HasAnyPlacement()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L23–39 — HasAnyPlacement()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">23</span><span class="line-src">        {</span></span>
 <span class="code-line"><span class="line-no">24</span><span class="line-src">            <span class="tok-keyword">return</span> <span class="tok-function">CountTerrainCells</span>(data) &gt; <span class="tok-number">0</span>;</span></span>
 <span class="code-line"><span class="line-no">25</span><span class="line-src">        }</span></span>
@@ -375,10 +375,10 @@
 <span class="code-line is-focus"><span class="line-no">37</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-keyword">static</span> <span class="tok-keyword">int</span> <span class="tok-function">CountAllPlacements</span>(<span class="tok-type">StageData</span> data)</span></span>
 <span class="code-line"><span class="line-no">38</span><span class="line-src">        {</span></span>
 <span class="code-line is-focus"><span class="line-no">39</span><span class="line-src">            <span class="tok-keyword">if</span> (data?.cells == <span class="tok-literal">null</span>)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">CountTerrainCells → HasAnyPlacement → CountAllPlacements</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return CountTerrainCells(data) &gt; 0;</li><li>return CountAllPlacements(data) &gt; 0;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">039 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">039 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L40–52 — CountTerrainCells()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L40–52 — CountTerrainCells()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L40–52 — CountTerrainCells()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">40</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-number">0</span>;</span></span>
 <span class="code-line is-focus"><span class="line-no">41</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">42</span><span class="line-src">            <span class="tok-keyword">int</span> count = <span class="tok-number">0</span>;</span></span>
@@ -392,10 +392,10 @@
 <span class="code-line is-focus"><span class="line-no">50</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-keyword">static</span> <span class="tok-keyword">int</span> <span class="tok-function">CountTerrainCells</span>(<span class="tok-type">StageData</span> data)</span></span>
 <span class="code-line"><span class="line-no">51</span><span class="line-src">        {</span></span>
 <span class="code-line"><span class="line-no">52</span><span class="line-src">            <span class="tok-keyword">if</span> (data?.cells == <span class="tok-literal">null</span>)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;Terrainを持つセル数を返す。&lt;/summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>対象コレクションまたは入力状態を順に走査する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">CountPlacements → CountTerrainCells</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return 0;</li><li>count += CountPlacements(cell);</li><li>return count;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">040 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">040 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L70–80 — CountPlacements()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L70–80 — CountPlacements()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L70–80 — CountPlacements()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">70</span><span class="line-src">        {</span></span>
 <span class="code-line is-focus"><span class="line-no">71</span><span class="line-src">            <span class="tok-keyword">if</span> (cell == <span class="tok-literal">null</span>)</span></span>
 <span class="code-line"><span class="line-no">72</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-number">0</span>;</span></span>
@@ -407,10 +407,10 @@
 <span class="code-line"><span class="line-no">78</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">79</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;セル内のTerrainを含む全Placement数を返す。&lt;/summary&gt;</span></span></span>
 <span class="code-line is-focus"><span class="line-no">80</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-keyword">static</span> <span class="tok-keyword">int</span> <span class="tok-function">CountPlacements</span>(<span class="tok-type">CellData</span> cell)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;セル内のTerrainを含む全Placement数を返す。&lt;/summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">CountNonNullPlacements → CountPlacements</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return 0;</li><li>return</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">041 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">041 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L90–106 — TryGetTerrainCellBounds()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L90–106 — TryGetTerrainCellBounds()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L90–106 — TryGetTerrainCellBounds()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">90</span><span class="line-src">        <span class="tok-comment">/// BoundsInt.maxは排他的なので、最大セル座標を含むようsizeへVector3Int.oneを加える。</span></span></span>
 <span class="code-line"><span class="line-no">91</span><span class="line-src">        <span class="tok-comment">/// Terrainが1件もなければfalseを返す。</span></span></span>
 <span class="code-line"><span class="line-no">92</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
@@ -428,10 +428,10 @@
 <span class="code-line"><span class="line-no">104</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
 <span class="code-line is-focus"><span class="line-no">105</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-keyword">static</span> <span class="tok-keyword">bool</span> <span class="tok-function">TryGetPlacementCellBounds</span>(<span class="tok-type">StageData</span> data, <span class="tok-keyword">out</span> <span class="tok-type">BoundsInt</span> bounds)</span></span>
 <span class="code-line"><span class="line-no">106</span><span class="line-src">        {</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>BoundsInt.maxは排他的なので、最大セル座標を含むようsizeへVector3Int.oneを加える。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">TryGetTerrainCellBounds → TryGetCellBounds → TryGetPlacementCellBounds</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return TryGetCellBounds(</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">042 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">042 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L107–123 — TryGetHeightRange()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L107–123 — TryGetHeightRange()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L107–123 — TryGetHeightRange()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">107</span><span class="line-src">            <span class="tok-keyword">return</span> <span class="tok-function">TryGetCellBounds</span>(</span></span>
 <span class="code-line"><span class="line-no">108</span><span class="line-src">                data,</span></span>
 <span class="code-line"><span class="line-no">109</span><span class="line-src">                terrainOnly: <span class="tok-literal">false</span>,</span></span>
@@ -449,10 +449,10 @@
 <span class="code-line"><span class="line-no">121</span><span class="line-src">        {</span></span>
 <span class="code-line"><span class="line-no">122</span><span class="line-src">            minimum = <span class="tok-number">0</span>;</span></span>
 <span class="code-line"><span class="line-no">123</span><span class="line-src">            maximum = <span class="tok-number">0</span>;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">TryGetCellBounds → TryGetHeightRange</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return TryGetCellBounds(</li><li>minimum = 0;</li><li>maximum = 0;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">043 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">043 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L124–140 — CountNonNullPlacements()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L124–140 — CountNonNullPlacements()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L124–140 — CountNonNullPlacements()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">124</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">125</span><span class="line-src">            <span class="tok-keyword">if</span> (!<span class="tok-function">TryGetPlacementCellBounds</span>(data, <span class="tok-keyword">out</span> <span class="tok-type">BoundsInt</span> bounds))</span></span>
 <span class="code-line is-focus"><span class="line-no">126</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-literal">false</span>;</span></span>
@@ -470,10 +470,10 @@
 <span class="code-line"><span class="line-no">138</span><span class="line-src">            <span class="tok-type">List</span>&lt;<span class="tok-type">PlacementData</span>&gt; placements)</span></span>
 <span class="code-line"><span class="line-no">139</span><span class="line-src">        {</span></span>
 <span class="code-line is-focus"><span class="line-no">140</span><span class="line-src">            <span class="tok-keyword">if</span> (placements == <span class="tok-literal">null</span>)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">TryGetPlacementCellBounds → CountNonNullPlacements</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return false;</li><li>minimum = bounds.min.y;</li><li>maximum = bounds.max.y - 1;</li><li>return true;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">044 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">044 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L141–157 — TryGetCellBounds()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L141–157 — TryGetCellBounds()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L141–157 — TryGetCellBounds()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">141</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-number">0</span>;</span></span>
 <span class="code-line"><span class="line-no">142</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">143</span><span class="line-src">            <span class="tok-keyword">int</span> count = <span class="tok-number">0</span>;</span></span>
@@ -491,10 +491,10 @@
 <span class="code-line"><span class="line-no">155</span><span class="line-src">        <span class="tok-comment">/// terrainOnly=trueではTerrainセルだけ、falseでは全Placementセルを対象にする。</span></span></span>
 <span class="code-line"><span class="line-no">156</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
 <span class="code-line is-focus"><span class="line-no">157</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">static</span> <span class="tok-keyword">bool</span> <span class="tok-function">TryGetCellBounds</span>(</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>対象コレクションまたは入力状態を順に走査する。</li><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">TryGetCellBounds</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return 0;</li><li>count++;</li><li>return count;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">045 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">045 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L158–174">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L158–174</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L158–174</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">158</span><span class="line-src">            <span class="tok-type">StageData</span> data,</span></span>
 <span class="code-line is-focus"><span class="line-no">159</span><span class="line-src">            <span class="tok-keyword">bool</span> terrainOnly,</span></span>
 <span class="code-line is-focus"><span class="line-no">160</span><span class="line-src">            <span class="tok-keyword">out</span> <span class="tok-type">BoundsInt</span> bounds)</span></span>
@@ -512,10 +512,10 @@
 <span class="code-line"><span class="line-no">172</span><span class="line-src">            {</span></span>
 <span class="code-line is-focus"><span class="line-no">173</span><span class="line-src">                <span class="tok-comment">// Terrain範囲と全Placement範囲で包含条件だけを切り替え、</span></span></span>
 <span class="code-line is-focus"><span class="line-no">174</span><span class="line-src">                <span class="tok-comment">// 最小・最大座標の集計処理は共通化する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Terrain範囲と全Placement範囲で包含条件だけを切り替え、</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>対象コレクションまたは入力状態を順に走査する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>bounds = default;</li><li>return false;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">046 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">046 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L175–191">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L175–191</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L175–191</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">175</span><span class="line-src">                <span class="tok-keyword">bool</span> include =</span></span>
 <span class="code-line is-focus"><span class="line-no">176</span><span class="line-src">                    terrainOnly</span></span>
 <span class="code-line is-focus"><span class="line-no">177</span><span class="line-src">                        ? cell?.terrain != <span class="tok-literal">null</span></span></span>
@@ -533,10 +533,10 @@
 <span class="code-line"><span class="line-no">189</span><span class="line-src">                    <span class="tok-keyword">continue</span>;</span></span>
 <span class="code-line"><span class="line-no">190</span><span class="line-src">                }</span></span>
 <span class="code-line"><span class="line-no">191</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">CountPlacements</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>minimum = position;</li><li>maximum = position;</li><li>found = true;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">047 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">047 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="StageDataSpatialUtility.cs L192–207 — BoundsInt()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>StageDataSpatialUtility.cs L192–207 — BoundsInt()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>StageDataSpatialUtility.cs L192–207 — BoundsInt()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">192</span><span class="line-src">                minimum = <span class="tok-type">Vector3Int</span>.<span class="tok-function">Min</span>(minimum, position);</span></span>
 <span class="code-line is-focus"><span class="line-no">193</span><span class="line-src">                maximum = <span class="tok-type">Vector3Int</span>.<span class="tok-function">Max</span>(maximum, position);</span></span>
 <span class="code-line"><span class="line-no">194</span><span class="line-src">            }</span></span>
@@ -553,15 +553,15 @@
 <span class="code-line"><span class="line-no">205</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">206</span><span class="line-src">}</span></span>
 <span class="code-line"><span class="line-no">207</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>BoundsInt.maxは排他的なので、最大セルを含めるためsizeへoneを加える。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>後続処理で共有する結果・状態・描画データを生成する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Min → Max → BoundsInt</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>minimum = Vector3Int.Min(minimum, position);</li><li>maximum = Vector3Int.Max(maximum, position);</li><li>return false;</li><li>bounds = new BoundsInt(</li><li>return true;</li></ul></div><div><h3>前後との関係</h3><p>疎なセル集合に対する範囲・個数・検索処理を提供する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">048 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">048 / 060</span></footer>
   </section>
 <section class="slide slide-file" data-title="PlayerController.cs">
-    <header class="slide-head"><span class="kicker">E / 40b9b50</span><h2>PlayerController.cs</h2></header>
+    <header class="slide-head"><span class="kicker">40b9b50</span><h2>PlayerController.cs</h2></header>
     <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Player/PlayerController.cs</p><p class="lead">新しい足場判定を実際の移動3分岐へ接続する。</p><dl><div><dt>基準コミット</dt><dd>40b9b50</dd></div><div><dt>変更範囲</dt><dd>8 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">049 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">049 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L121–134">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L121–134</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L121–134</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line"><span class="line-no">121</span><span class="line-src">    <span class="tok-comment">// 同一 GameObject 上のアビリティコンポーネントのキャッシュ。</span></span></span>
 <span class="code-line"><span class="line-no">122</span><span class="line-src">    <span class="tok-comment">// Start 時に一度取得してここに保持する。</span></span></span>
 <span class="code-line"><span class="line-no">123</span><span class="line-src">    <span class="tok-keyword">private</span> <span class="tok-type">IMovementAbility</span>[] abilities;</span></span>
@@ -576,10 +576,10 @@
 <span class="code-line"><span class="line-no">132</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-type">Wizard</span> m_wizard = <span class="tok-literal">null</span>;</span></span>
 <span class="code-line"><span class="line-no">133</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">134</span><span class="line-src">        <span class="tok-comment">//浮いてる時間を計測するためのカウンター</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>同一 GameObject 上のアビリティコンポーネントのキャッシュ。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">ProcessCellArrival → TeleportTo → NotifyNoFloor</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">050 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">050 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L628–644 — Vector3Int()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L628–644 — Vector3Int()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L628–644 — Vector3Int()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line"><span class="line-no">628</span><span class="line-src">        <span class="tok-keyword">int</span> nextX  = currentGridPos.x + offset.x;</span></span>
 <span class="code-line"><span class="line-no">629</span><span class="line-src">        <span class="tok-keyword">int</span> nextZ  = currentGridPos.z + offset.z;</span></span>
 <span class="code-line"><span class="line-no">630</span><span class="line-src">        <span class="tok-keyword">int</span> floor  = currentGridPos.y;</span></span>
@@ -597,10 +597,10 @@
 <span class="code-line"><span class="line-no">642</span><span class="line-src">                targetPos = <span class="tok-keyword">default</span>;</span></span>
 <span class="code-line is-focus"><span class="line-no">643</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-literal">false</span>;</span></span>
 <span class="code-line"><span class="line-no">644</span><span class="line-src">            }</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>① 同じ高さのセルを取得する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>後続処理で共有する結果・状態・描画データを生成する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Vector3Int → GetCell</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>targetPos = default;</li><li>return false;</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">051 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">051 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L645–661 — Vector3Int()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L645–661 — Vector3Int()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L645–661 — Vector3Int()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">645</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">646</span><span class="line-src">            targetPos = sameFloor;</span></span>
 <span class="code-line is-focus"><span class="line-no">647</span><span class="line-src">            <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;</span></span>
@@ -618,15 +618,15 @@
 <span class="code-line"><span class="line-no">659</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;</span></span>
 <span class="code-line"><span class="line-no">660</span><span class="line-src">            }</span></span>
 <span class="code-line"><span class="line-no">661</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>② 1フロア上にセルがある場合、CanStepUp() のアビリティがあれば登る。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>後続処理で共有する結果・状態・描画データを生成する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">CanStepUp → Vector3Int → GetCell</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>targetPos = sameFloor;</li><li>return true;</li><li>targetPos = oneUp;</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">052 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">052 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L662–662">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L662–662</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L662–662</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">662</span><span class="line-src">            <span class="tok-comment">// ジャンプ不可なら停止する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>ジャンプ不可なら停止する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">053 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">053 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L750–766 — ProcessCellArrival()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L750–766 — ProcessCellArrival()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L750–766 — ProcessCellArrival()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line"><span class="line-no">750</span><span class="line-src">        <span class="tok-keyword">return</span> <span class="tok-literal">null</span>;                              <span class="tok-comment">// 同一フロア</span></span></span>
 <span class="code-line"><span class="line-no">751</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">752</span><span class="line-src">&nbsp;</span></span>
@@ -644,10 +644,10 @@
 <span class="code-line"><span class="line-no">764</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">765</span><span class="line-src">        <span class="tok-keyword">if</span> (cell != <span class="tok-literal">null</span> &amp;&amp; cell.<span class="tok-type">HasWalkableGround</span>)</span></span>
 <span class="code-line"><span class="line-no">766</span><span class="line-src">        {</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>現在のマスに「到着した」ものとして処理する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">StageStart → TeleportTo → ProcessCellArrival → OnPlayerEnter → GetCell</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return null;                              // 同一フロア</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">054 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">054 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L767–783">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L767–783</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L767–783</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">767</span><span class="line-src">            <span class="tok-comment">// 歩行可能 Ground では develop の通常着地処理を維持する。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">768</span><span class="line-src">            <span class="tok-comment">// 浮遊中ではない状態へ戻してから NotifyLand() を呼ぶことで、浮遊回数もリセットされる。</span></span></span>
 <span class="code-line"><span class="line-no">769</span><span class="line-src">            m_bFloating = <span class="tok-literal">false</span>;</span></span>
@@ -665,10 +665,10 @@
 <span class="code-line"><span class="line-no">781</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">782</span><span class="line-src">        <span class="tok-comment">// Terrain なしセルでも、落下を確定する前に Warp などのギミックへ到着を通知する。</span></span></span>
 <span class="code-line"><span class="line-no">783</span><span class="line-src">        <span class="tok-comment">// StageCell 自体がない崖では通知対象がないため、コンテキストを生成しない。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>歩行可能 Ground では develop の通常着地処理を維持する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>対象コレクションまたは入力状態を順に走査する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">NotifyLand → BuildContext → OnPlayerEnter</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>m_bFloating = false;</li><li>return;</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">055 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">055 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L784–800">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L784–800</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L784–800</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">784</span><span class="line-src">        <span class="tok-keyword">if</span> (cell != <span class="tok-literal">null</span>)</span></span>
 <span class="code-line"><span class="line-no">785</span><span class="line-src">        {</span></span>
 <span class="code-line"><span class="line-no">786</span><span class="line-src">            <span class="tok-keyword">var</span> enterContext = <span class="tok-function">BuildContext</span>(<span class="tok-literal">null</span>, <span class="tok-literal">null</span>);</span></span>
@@ -686,10 +686,10 @@
 <span class="code-line"><span class="line-no">798</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">799</span><span class="line-src">        <span class="tok-comment">//空中</span></span></span>
 <span class="code-line is-focus"><span class="line-no">800</span><span class="line-src">        <span class="tok-keyword">if</span>(m_wizard != <span class="tok-literal">null</span> &amp;&amp; m_floatCounter &gt; <span class="tok-number">0</span>)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Warp 先で別の到着処理が完了した場合、このワープ元の処理は古い。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>対象コレクションまたは入力状態を順に走査する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">BuildContext → OnPlayerEnter → NotifyNoFloor → ProcessCellArrival</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return;</li><li>m_bFloating = true;</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">056 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">056 / 060</span></footer>
   </section>
 <section class="slide slide-code" data-title="PlayerController.cs L801–816 — NotifyLand()">
-    <header class="slide-head"><span class="kicker">E / 実コード</span><h2>PlayerController.cs L801–816 — NotifyLand()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>PlayerController.cs L801–816 — NotifyLand()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Player/PlayerController.cs</span><span>40b9b50</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">801</span><span class="line-src">        {</span></span>
 <span class="code-line is-focus"><span class="line-no">802</span><span class="line-src">            <span class="tok-comment">//カウント消費</span></span></span>
 <span class="code-line"><span class="line-no">803</span><span class="line-src">            m_floatCounter -= <span class="tok-number">1</span>;</span></span>
@@ -706,22 +706,22 @@
 <span class="code-line"><span class="line-no">814</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">815</span><span class="line-src">    <span class="tok-comment">// アビリティに「着地した」ことを通知する（カウンターリセットなど）。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">816</span><span class="line-src">    <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">NotifyLand</span>()</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>カウント消費</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">NotifyLand → NotifyNoFloor</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>m_floatCounter -= 1;</li></ul></div><div><h3>前後との関係</h3><p>新しい足場判定を実際の移動3分岐へ接続する。</p></div></aside></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">057 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">057 / 060</span></footer>
   </section>
 <section class="slide slide-summary" data-title="この機能を一文で捉える">
-    <header class="slide-head"><span class="kicker">E / まとめ</span><h2>この機能を一文で捉える</h2></header>
+    <header class="slide-head"><span class="kicker">まとめ</span><h2>この機能を一文で捉える</h2></header>
     <div class="slide-body"><p class="hero-sentence">HasGroundは存在、HasWalkableGroundは存在かつWalkableという別APIになる。 GroundBaseが歩行可否を公開し、セル側がComponentの意味を問い合わせる。 StageDataの旧width/depthはObsoleteとHideInInspectorで互換性を残しながら降格する。 PlayerControllerは歩行可・非歩行床・床無しを3分岐で扱う。</p><div class="summary-counts"><div><strong>6</strong><span>files</span></div><div><strong>33</strong><span>code pages</span></div><div><strong>60</strong><span>slides</span></div></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">058 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">058 / 060</span></footer>
   </section>
 <section class="slide slide-check" data-title="理解確認">
-    <header class="slide-head"><span class="kicker">E / まとめ</span><h2>理解確認</h2></header>
+    <header class="slide-head"><span class="kicker">まとめ</span><h2>理解確認</h2></header>
     <div class="slide-body"><ol class="check-list"><li>利用者操作は最初にどのクラスへ入り、最後にどの状態を変更するか。</li><li>各クラスの関係は、継承・フィールド保持・メソッド呼び出し・イベント通知のどれか。</li><li>失敗時はどこで早期終了し、どのデータや履歴を変更しないか。</li><li>同じ規則をUI・編集確定・保存検証で共有できているか。</li><li>黄色背景のコード行が、右側の解説のどの文に対応するか。</li></ol></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">059 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">059 / 060</span></footer>
   </section>
 <section class="slide slide-sources" data-title="参照した正本">
-    <header class="slide-head"><span class="kicker">E / 出典</span><h2>参照した正本</h2></header>
+    <header class="slide-head"><span class="kicker">出典</span><h2>参照した正本</h2></header>
     <div class="slide-body"><div class="source-list"><p><strong>Git commits</strong><br>be793f9 / 40b9b50</p><p><strong>StageCell.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/StageCell.cs</p><p><strong>GroundBase.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/GroundBase.cs</p><p><strong>StageManager.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/StageManager.cs</p><p><strong>StageData.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageData.cs</p><p><strong>StageDataSpatialUtility.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/Data/StageDataSpatialUtility.cs</p><p><strong>PlayerController.cs</strong><br>40b9b50:Assets/Feature/Scripts/Game/Player/PlayerController.cs</p></div></div>
-    <footer><span class="deck-name">E / 足場判定の分離と有限グリッドの廃止</span><span class="page-no">060 / 060</span></footer>
+    <footer><span class="deck-name">足場判定の分離と有限グリッドの廃止</span><span class="page-no">060 / 060</span></footer>
   </section></main><script>
 (() => {
   const slides = [...document.querySelectorAll('.slide')];

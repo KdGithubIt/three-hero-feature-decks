@@ -1,95 +1,95 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>794-K — GateGimmickのパラメーター適用後再初期化</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GateGimmickのパラメーター適用後再初期化</title><style>
 :root{color-scheme:dark;--bg:#101012;--panel:#18181b;--bar:#202024;--ink:#e4e4e7;--muted:#a1a1aa;--quiet:#71717a;--line:#3f3f46;--accent:#facc15;--accent-soft:rgba(250,204,21,.11);--purple:#f0abfc;--blue:#93c5fd;--green:#bef264;--orange:#fbbf24;--teal:#7dd3fc;--red:#fda4af;--allow:#86efac;--reject:#fda4af;--slide-w:min(96vw,160vh)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{margin:0;background:#09090b;color:var(--ink);font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif}.deck{padding:2vh 0 8vh}.slide{position:relative;width:var(--slide-w);aspect-ratio:16/9;margin:0 auto 3vh;padding:4.2% 4.6% 3.5%;overflow:hidden;background:var(--bg);border:1px solid #27272a;box-shadow:0 1.2rem 4rem rgba(0,0,0,.35);scroll-snap-align:start}.slide::before{content:"";position:absolute;inset:0 auto 0 0;width:.32rem;background:var(--accent)}.slide-head{display:flex;align-items:baseline;gap:1rem;height:10%;border-bottom:1px solid var(--line)}.slide h1,.slide h2,.slide h3,.slide p{margin-top:0}.slide h1{font-size:clamp(2rem,4.1vw,4.6rem);line-height:1.14}.slide h2{margin-bottom:.6rem;font-size:clamp(1.25rem,2.25vw,2.55rem);line-height:1.15}.slide h3{margin-bottom:.45rem;color:#fafafa;font-size:clamp(.88rem,1.22vw,1.35rem)}.slide p,.slide li,.slide td,.slide th{font-size:clamp(.72rem,1.05vw,1.12rem);line-height:1.58}.slide-body{height:82%;padding-top:2.1%;min-height:0}.kicker,.eyebrow{color:var(--accent);font-size:clamp(.62rem,.8vw,.82rem);font-weight:700;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}footer{position:absolute;left:4.6%;right:4.6%;bottom:2.1%;display:flex;justify-content:space-between;color:var(--quiet);font:500 clamp(.55rem,.72vw,.74rem)/1 ui-monospace,Consolas,monospace}.cover{display:flex;flex-direction:column;justify-content:center}.cover-mark{position:absolute;right:5%;top:7%;color:#27272a;font:700 clamp(8rem,22vw,22rem)/1 ui-monospace,Consolas,monospace}.cover-copy{position:relative;max-width:76%}.cover-copy>p:last-child{color:var(--muted);font-size:clamp(1rem,1.7vw,1.8rem)}.cover-meta{position:absolute;left:4.6%;right:4.6%;bottom:8%;display:flex;gap:2rem;color:var(--muted);font:500 clamp(.65rem,.9vw,.95rem)/1.3 ui-monospace,Consolas,monospace}.lead{font-size:clamp(1rem,1.65vw,1.75rem)!important;line-height:1.5!important}.bullet-list,.number-list{display:grid;gap:.7rem;margin:.9rem 0 0;padding-left:1.35rem}.bullet-list li::marker,.number-list li::marker{color:var(--accent)}.split{display:grid;grid-template-columns:1.35fr .65fr;gap:4%;height:100%}.callout{align-self:start;padding:1.3rem;border-left:4px solid var(--line);background:var(--panel)}.callout.allow{border-color:var(--allow)}.callout.reject{border-color:var(--reject)}.callout strong{display:block;margin-bottom:.7rem;color:#fff}.table-wrap{height:100%;overflow:hidden}.data-table{width:100%;border-collapse:collapse}.data-table th{padding:.65rem .8rem;color:#fff;text-align:left;border-bottom:2px solid var(--accent)}.data-table td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid var(--line)}.data-table td:nth-child(2){color:var(--accent)}.flow-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-content:center;height:100%}.flow-node{position:relative;padding:1rem;border-top:3px solid var(--accent);background:var(--panel)}.flow-node span{position:absolute;right:.65rem;top:.35rem;color:var(--quiet);font:700 1.6rem/1 ui-monospace,monospace}.flow-node p{margin-bottom:0;color:var(--muted)}.flow-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;height:100%;align-content:center}.flow-detail-grid>div{padding:1.2rem;border-top:3px solid var(--blue);background:var(--panel)}.flow-detail-grid .failure{grid-column:1/-1;border-color:var(--reject)}.scenario-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:0;list-style:none;align-content:center;height:100%}.scenario-steps li{position:relative;padding:1rem 1rem 1rem 2.7rem;border-top:2px solid var(--accent);background:var(--panel)}.scenario-steps li span{position:absolute;left:.75rem;top:.85rem;color:var(--accent);font-weight:700}.scenario-steps li p{margin:0}.file-intro{display:flex;flex-direction:column;justify-content:center;height:100%}.path{color:var(--accent);font-family:ui-monospace,Consolas,monospace}.file-intro dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.file-intro dl div{padding:1rem;border-top:2px solid var(--line);background:var(--panel)}.file-intro dt{color:var(--muted)}.file-intro dd{margin:.4rem 0 0}.code-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(18rem,.92fr);gap:1.4%;height:100%;min-height:0}.code-pane{min-width:0;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.22)}.code-caption{display:flex;justify-content:space-between;gap:1rem;padding:.48rem .72rem;color:var(--muted);background:var(--bar);border-bottom:1px solid var(--line);font:500 clamp(.52rem,.7vw,.72rem)/1.2 ui-monospace,Consolas,monospace}.code{margin:0;padding:.45rem 0;color:var(--ink);white-space:pre;overflow:hidden;font:400 clamp(.56rem,.77vw,.8rem)/1.42 "Cascadia Mono",Consolas,monospace;tab-size:4}.code-line{display:grid;grid-template-columns:3.2rem minmax(0,1fr);min-height:1.42em;padding:0 .45rem}.line-no{padding-right:.75rem;color:var(--quiet);text-align:right;user-select:none}.line-src{min-width:0}.code-line.is-focus{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}.tok-keyword{color:var(--purple);font-weight:600}.tok-function{color:var(--blue)}.tok-type{color:var(--teal)}.tok-comment{color:#a3a3a3}.tok-string{color:var(--green)}.tok-literal,.tok-number{color:var(--orange)}.explain-pane{display:flex;flex-direction:column;gap:.65rem;min-width:0;overflow:hidden}.explain-pane>div{padding:.72rem .82rem;border-left:3px solid var(--line);background:var(--panel)}.explain-pane>div:first-child{border-color:var(--accent)}.explain-pane h3{font-size:clamp(.7rem,.9vw,.92rem)}.explain-pane p,.explain-pane li{margin-bottom:0;font-size:clamp(.56rem,.74vw,.76rem);line-height:1.42}.compact-list{display:grid;gap:.18rem;margin:0;padding-left:1rem}.compact-list li::marker{color:var(--accent)}.mono-wrap{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.number-list{counter-reset:item;list-style:none;padding:0}.number-list li{position:relative;padding:.8rem 1rem .8rem 3.2rem;border-bottom:1px solid var(--line)}.number-list li::before{counter-increment:item;content:counter(item);position:absolute;left:.8rem;color:var(--accent);font:700 1.35rem/1 ui-monospace,monospace}.hero-sentence{max-width:90%;font-size:clamp(1.15rem,2.1vw,2.25rem)!important;line-height:1.55!important}.summary-counts{display:flex;gap:3rem;margin-top:2rem}.summary-counts div{display:flex;flex-direction:column}.summary-counts strong{color:var(--accent);font:700 clamp(2rem,4vw,4.5rem)/1 ui-monospace,monospace}.summary-counts span{color:var(--muted)}.check-list{display:grid;gap:.65rem;margin:0;padding-left:1.5rem}.check-list li{padding:.5rem .75rem;border-bottom:1px solid var(--line)}.check-list li::marker{color:var(--accent);font-weight:700}.source-list{columns:2;column-gap:2rem}.source-list p{break-inside:avoid;padding-bottom:.65rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.nav{position:fixed;z-index:20;left:.6rem;top:50%;display:flex;flex-direction:column;gap:.4rem;transform:translateY(-50%)}.nav button{width:2.2rem;height:2.2rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.35rem;cursor:pointer}.nav button:hover,.nav button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}.progress{position:fixed;z-index:21;left:0;top:0;height:3px;width:0;background:var(--accent)}
 @media(max-width:900px){:root{--slide-w:100%}html{scroll-snap-type:none}.deck{padding:0}.slide{aspect-ratio:auto;min-height:100vh;margin:0;padding:4.5rem 1.2rem 3.4rem;overflow:visible}.slide-head{height:auto;align-items:flex-start;flex-direction:column;gap:.25rem}.slide-body{height:auto;min-height:75vh}.split,.code-layout,.flow-detail-grid{grid-template-columns:1fr}.code-layout{gap:1rem}.code-pane{height:auto}.code{overflow-x:auto}.explain-pane{overflow:visible}.flow-overview,.scenario-steps{grid-template-columns:1fr}.file-intro dl{grid-template-columns:1fr}.source-list{columns:1}.nav{left:auto;right:.5rem;top:.5rem;transform:none;flex-direction:row}.cover-copy{max-width:100%}.cover-mark{opacity:.3}.cover-meta{position:static;flex-direction:column;gap:.4rem;margin-top:2rem}.flow-detail-grid .failure{grid-column:auto}}
 </style></head><body><div class="progress" aria-hidden="true"></div><nav class="nav" aria-label="スライド操作"><button type="button" data-home aria-label="先頭">⌂</button><button type="button" data-prev aria-label="前へ">↑</button><button type="button" data-next aria-label="次へ">↓</button></nav><main class="deck"><section class="slide cover" data-title="GateGimmickのパラメーター適用後再初期化">
-    <div class="cover-mark">794-K</div>
+    <div class="cover-mark">機能解説</div>
     <div class="cover-copy"><p class="eyebrow">THREE HERO / FEATURE DEEP DIVE</p><h1>GateGimmickのパラメーター適用後再初期化</h1><p>Editor設定をプレイ開始前の見た目と通行状態へ反映する</p></div>
     <div class="cover-meta"><span>794f586</span><span>初見向け全面改訂版</span><span>Graphite code theme</span></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">001 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">001 / 032</span></footer>
   </section>
 <section class="slide slide-statement" data-title="このデッキで理解できること">
-    <header class="slide-head"><span class="kicker">794-K / 導入</span><h2>このデッキで理解できること</h2></header>
+    <header class="slide-head"><span class="kicker">導入</span><h2>このデッキで理解できること</h2></header>
     <div class="slide-body"><p class="lead">StageBuilderがGimmickパラメーターを書き込んだ直後に、GateGimmickの方向・初期開閉・表示位置・通行状態を再構築する理由を理解する。</p><ul class="bullet-list"><li>変更前に何が不足していたか</li><li>どのファイルが、どの種類の関係で連携するか</li><li>利用者操作から状態変更・通知・終了までの順序</li><li>実コードの各範囲が前後の処理へどう接続するか</li><li>失敗時にどこで止まり、何を変更しないか</li></ul></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">002 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">002 / 032</span></footer>
   </section>
 <section class="slide slide-split" data-title="変更前に起きていた問題">
-    <header class="slide-head"><span class="kicker">794-K / 変更前</span><h2>変更前に起きていた問題</h2></header>
+    <header class="slide-head"><span class="kicker">変更前</span><h2>変更前に起きていた問題</h2></header>
     <div class="slide-body"><div class="split"><div><h3>構造上の問題</h3><ul class="bullet-list"><li>Prefab生成後にInspector値を適用しても、Start前の見た目へ反映されない場合があった。</li><li>Start時の初期化だけに依存すると、Builderによる後付け設定と順序が合わない。</li><li>通常プレイ中のSetOpenによる開閉と、構築時の初期化を区別できなかった。</li></ul></div><div class="callout reject"><strong>読み解く基準</strong><p>単なるコード追加ではなく、入力・データ・表示の不一致をどこで解消したかを見る。</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">003 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">003 / 032</span></footer>
   </section>
 <section class="slide slide-split" data-title="変更後に成立した状態">
-    <header class="slide-head"><span class="kicker">794-K / 変更後</span><h2>変更後に成立した状態</h2></header>
+    <header class="slide-head"><span class="kicker">変更後</span><h2>変更後に成立した状態</h2></header>
     <div class="slide-body"><div class="split"><div><h3>新しい責務分担</h3><ul class="bullet-list"><li>IGimmickParameterPostProcessorを実装し、StageBuilderから適用完了通知を受け取る。</li><li>StartとOnGimmickParametersAppliedが同じRefreshFromParametersへ収束する。</li><li>初期状態は即時スナップし、プレイ中の開閉だけをUpdateの補間へ任せる。</li></ul></div><div class="callout allow"><strong>完了条件</strong><p>同じ操作に対して、UI表示・編集データ・保存検証が同じ結論へ到達する。</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">004 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">004 / 032</span></footer>
   </section>
 <section class="slide slide-table" data-title="用語を先に揃える">
-    <header class="slide-head"><span class="kicker">794-K / 用語</span><h2>用語を先に揃える</h2></header>
+    <header class="slide-head"><span class="kicker">用語</span><h2>用語を先に揃える</h2></header>
     <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>用語</th><th>このデッキでの意味</th></tr></thead><tbody><tr><td>IGimmickParameterPostProcessor</td><td>StageBuilderがパラメーター適用完了後に呼ぶ共通契約。</td></tr><tr><td>startOpen</td><td>構築後・プレイ開始時のGate初期開閉状態。</td></tr><tr><td>closedLocalPosition</td><td>閉じたGateの基準ローカル位置。</td></tr><tr><td>RefreshFromParameters</td><td>directionとstartOpenから通行・見た目を再構築する処理。</td></tr></tbody></table></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">005 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">005 / 032</span></footer>
   </section>
 <section class="slide slide-table" data-title="ファイル・クラス間の関係">
-    <header class="slide-head"><span class="kicker">794-K / 全体構造</span><h2>ファイル・クラス間の関係</h2></header>
+    <header class="slide-head"><span class="kicker">全体構造</span><h2>ファイル・クラス間の関係</h2></header>
     <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>対象</th><th>関係</th><th>相手</th><th>意味</th></tr></thead><tbody><tr><td>StageBuilder</td><td>インターフェース呼び出し</td><td>GateGimmick.OnGimmickParametersApplied</td><td>GimmickParameterの書き込み完了を通知する。</td></tr><tr><td>GateGimmick</td><td>インターフェース実装</td><td>IGimmickParameterPostProcessor</td><td>設定適用後の再初期化を受け入れる。</td></tr><tr><td>GateGimmick</td><td>メソッド呼び出し</td><td>RefreshFromParameters</td><td>StartとBuilder通知で同じ初期化処理を共有する。</td></tr><tr><td>GateGimmick.Update</td><td>状態参照</td><td>isOpen / closedLocalPosition</td><td>SetOpen後の開閉補間を毎フレーム進める。</td></tr></tbody></table></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">006 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">006 / 032</span></footer>
   </section>
 <section class="slide slide-flow" data-title="操作から完了までの全体フロー">
-    <header class="slide-head"><span class="kicker">794-K / 処理フロー</span><h2>操作から完了までの全体フロー</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>操作から完了までの全体フロー</h2></header>
     <div class="slide-body"><div class="flow-overview"><div class="flow-node"><span>1</span><strong>StageBuilder</strong><p>Prefabへパラメーターを書き込む</p></div><div class="flow-node"><span>2</span><strong>GateGimmick</strong><p>OnGimmickParametersAppliedを受ける</p></div><div class="flow-node"><span>3</span><strong>RefreshFromParameters</strong><p>方向と初期開閉を読む</p></div><div class="flow-node"><span>4</span><strong>プレイ中</strong><p>SetOpenを呼ぶ</p></div><div class="flow-node"><span>5</span><strong>Update</strong><p>毎フレーム補間</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">007 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">007 / 032</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="1. StageBuilder — Prefabへパラメーターを書き込む">
-    <header class="slide-head"><span class="kicker">794-K / 処理フロー</span><h2>1. StageBuilder — Prefabへパラメーターを書き込む</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>1. StageBuilder — Prefabへパラメーターを書き込む</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>directionとstartOpenを設定する。</p></div><div><h3>状態変更・出力</h3><p>適用完了を通知</p></div><div class="failure"><h3>失敗時・例外時</h3><p>Componentが無ければPostProcessor呼び出しをスキップする。</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">008 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">008 / 032</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="2. GateGimmick — OnGimmickParametersAppliedを受ける">
-    <header class="slide-head"><span class="kicker">794-K / 処理フロー</span><h2>2. GateGimmick — OnGimmickParametersAppliedを受ける</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>2. GateGimmick — OnGimmickParametersAppliedを受ける</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>RefreshFromParametersを呼ぶ。</p></div><div><h3>状態変更・出力</h3><p>設定値を見た目へ反映</p></div><div class="failure"><h3>失敗時・例外時</h3><p>Start前でも初期状態を確定する。</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">009 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">009 / 032</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="3. RefreshFromParameters — 方向と初期開閉を読む">
-    <header class="slide-head"><span class="kicker">794-K / 処理フロー</span><h2>3. RefreshFromParameters — 方向と初期開閉を読む</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>3. RefreshFromParameters — 方向と初期開閉を読む</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>isOpen、通行状態、closedLocalPositionを再計算する。</p></div><div><h3>状態変更・出力</h3><p>doorBodyを最終初期位置へスナップ</p></div><div class="failure"><h3>失敗時・例外時</h3><p>古いアニメーション途中状態を残さない。</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">010 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">010 / 032</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="4. プレイ中 — SetOpenを呼ぶ">
-    <header class="slide-head"><span class="kicker">794-K / 処理フロー</span><h2>4. プレイ中 — SetOpenを呼ぶ</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>4. プレイ中 — SetOpenを呼ぶ</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>isOpenを更新し、通行判定へ即時反映する。</p></div><div><h3>状態変更・出力</h3><p>Updateが表示位置を補間</p></div><div class="failure"><h3>失敗時・例外時</h3><p>closedLocalPositionを基準に開閉する。</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">011 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">011 / 032</span></footer>
   </section>
 <section class="slide slide-flow-detail" data-title="5. Update — 毎フレーム補間">
-    <header class="slide-head"><span class="kicker">794-K / 処理フロー</span><h2>5. Update — 毎フレーム補間</h2></header>
+    <header class="slide-head"><span class="kicker">処理フロー</span><h2>5. Update — 毎フレーム補間</h2></header>
     <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>目標位置へMoveTowards等で近づける。</p></div><div><h3>状態変更・出力</h3><p>滑らかな開閉</p></div><div class="failure"><h3>失敗時・例外時</h3><p>初期化時は既に最終位置なので不要なアニメーションをしない。</p></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">012 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">012 / 032</span></footer>
   </section>
 <section class="slide slide-table" data-title="関連ファイルの責務">
-    <header class="slide-head"><span class="kicker">794-K / ファイル一覧</span><h2>関連ファイルの責務</h2></header>
+    <header class="slide-head"><span class="kicker">ファイル一覧</span><h2>関連ファイルの責務</h2></header>
     <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>ファイル</th><th>基準</th><th>責務</th></tr></thead><tbody><tr><td>GateGimmick.cs</td><td>794f586</td><td>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</td></tr></tbody></table></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">013 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">013 / 032</span></footer>
   </section>
 <section class="slide slide-scenario" data-title="具体例 1 — StageBuilderが閉じたGateを生成">
-    <header class="slide-head"><span class="kicker">794-K / 具体例</span><h2>具体例 1 — StageBuilderが閉じたGateを生成</h2></header>
+    <header class="slide-head"><span class="kicker">具体例</span><h2>具体例 1 — StageBuilderが閉じたGateを生成</h2></header>
     <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>startOpen=falseを適用</p></li><li><span>2</span><p>PostProcessorを呼ぶ</p></li><li><span>3</span><p>isOpen=false</p></li><li><span>4</span><p>doorBodyを閉位置へスナップ</p></li><li><span>5</span><p>プレイ開始後にSetOpenで開閉</p></li></ol></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">014 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">014 / 032</span></footer>
   </section>
 <section class="slide slide-scenario" data-title="具体例 2 — Inspectorで初期開きへ変更">
-    <header class="slide-head"><span class="kicker">794-K / 具体例</span><h2>具体例 2 — Inspectorで初期開きへ変更</h2></header>
+    <header class="slide-head"><span class="kicker">具体例</span><h2>具体例 2 — Inspectorで初期開きへ変更</h2></header>
     <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>パラメーターを再適用</p></li><li><span>2</span><p>RefreshFromParameters</p></li><li><span>3</span><p>通行状態を更新</p></li><li><span>4</span><p>表示を開位置へスナップ</p></li><li><span>5</span><p>古い閉アニメーションを継続しない</p></li></ol></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">015 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">015 / 032</span></footer>
   </section>
 <section class="slide slide-pitfalls" data-title="実装を読むときの注意点">
-    <header class="slide-head"><span class="kicker">794-K / 注意点</span><h2>実装を読むときの注意点</h2></header>
+    <header class="slide-head"><span class="kicker">注意点</span><h2>実装を読むときの注意点</h2></header>
     <div class="slide-body"><ul class="number-list"><li>Builder通知とStartに別々の初期化コードを書かない。設定順序の差が再発する。</li><li>初期化時にUpdate補間を流さない。生成直後に中間位置が見える。</li><li>SetOpenとRefreshFromParametersを同じ意味で扱わない。前者はプレイ中の遷移、後者は設定反映後の再構築。</li></ul></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">016 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">016 / 032</span></footer>
   </section>
 <section class="slide slide-file" data-title="GateGimmick.cs">
-    <header class="slide-head"><span class="kicker">794-K / 794f586</span><h2>GateGimmick.cs</h2></header>
+    <header class="slide-head"><span class="kicker">794f586</span><h2>GateGimmick.cs</h2></header>
     <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</p><p class="lead">パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p><dl><div><dt>基準コミット</dt><dd>794f586</dd></div><div><dt>変更範囲</dt><dd>12 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">017 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">017 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L1–12">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L1–12</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L1–12</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line"><span class="line-no">1</span><span class="line-src"><span class="tok-comment">// ================================================================</span></span></span>
 <span class="code-line"><span class="line-no">2</span><span class="line-src"><span class="tok-comment">// Stage  : Ichimura</span></span></span>
 <span class="code-line"><span class="line-no">3</span><span class="line-src"><span class="tok-comment">// ================================================================</span></span></span>
@@ -102,10 +102,10 @@
 <span class="code-line"><span class="line-no">10</span><span class="line-src"><span class="tok-keyword">using</span> <span class="tok-type">UnityEngine</span>;</span></span>
 <span class="code-line"><span class="line-no">11</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">12</span><span class="line-src"><span class="tok-keyword">namespace</span> <span class="tok-type">Ichimura</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>================================================================</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetOpen</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">018 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">018 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L20–36 — class GateGimmick">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L20–36 — class GateGimmick</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L20–36 — class GateGimmick</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line"><span class="line-no">20</span><span class="line-src"><span class="tok-comment">///</span></span></span>
 <span class="code-line"><span class="line-no">21</span><span class="line-src"><span class="tok-comment">/// 見た目（doorBody）は direction の辺へ自動配置・回転し、開くと上へスライドする。</span></span></span>
 <span class="code-line"><span class="line-no">22</span><span class="line-src"><span class="tok-comment">/// 通行可否は isOpen が真の判定であり、見た目とは独立しているため、</span></span></span>
@@ -123,10 +123,10 @@
 <span class="code-line"><span class="line-no">34</span><span class="line-src">    [<span class="tok-type">SerializeField</span>, <span class="tok-function">GimmickParameter</span>(<span class="tok-type">DisplayName</span> = <span class="tok-string">&quot;Direction&quot;</span>)]</span></span>
 <span class="code-line"><span class="line-no">35</span><span class="line-src">    <span class="tok-keyword">private</span> <span class="tok-type">StageDirection</span> direction = <span class="tok-type">StageDirection</span>.<span class="tok-type">Up</span>;</span></span>
 <span class="code-line"><span class="line-no">36</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>見た目（doorBody）は direction の辺へ自動配置・回転し、開くと上へスライドする。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">GimmickParameter</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">019 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">019 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L37–53 — Vector3()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L37–53 — Vector3()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L37–53 — Vector3()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">37</span><span class="line-src">    <span class="tok-comment">// ステージ構築直後に扉を開いた状態へするかを保持する。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">38</span><span class="line-src">    <span class="tok-comment">// falseなら閉じた壁、trueなら上方へ退避した開放状態として初期化する。</span></span></span>
 <span class="code-line"><span class="line-no">39</span><span class="line-src">    [<span class="tok-type">SerializeField</span>, <span class="tok-function">GimmickParameter</span>(<span class="tok-type">DisplayName</span> = <span class="tok-string">&quot;Start Open&quot;</span>)]</span></span>
@@ -144,10 +144,10 @@
 <span class="code-line"><span class="line-no">51</span><span class="line-src">    <span class="tok-comment">// 開いた状態でclosedLocalPositionへ加算するローカル座標オフセット。</span></span></span>
 <span class="code-line"><span class="line-no">52</span><span class="line-src">    <span class="tok-comment">// 通常は壁を上方へ退避させるため、正のY値を使用する。</span></span></span>
 <span class="code-line"><span class="line-no">53</span><span class="line-src">    [<span class="tok-type">SerializeField</span>] <span class="tok-keyword">private</span> <span class="tok-type">Vector3</span> openLocalOffset = <span class="tok-keyword">new</span> <span class="tok-function">Vector3</span>(<span class="tok-number">0f</span>, <span class="tok-number">3f</span>, <span class="tok-number">0f</span>);</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>ステージ構築直後に扉を開いた状態へするかを保持する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>後続処理で共有する結果・状態・描画データを生成する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">GimmickParameter → Vector3</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">020 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">020 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L54–70">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L54–70</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L54–70</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line"><span class="line-no">54</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">55</span><span class="line-src">    <span class="tok-comment">// Updateの補間に使用する開閉アニメーション速度。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">56</span><span class="line-src">    <span class="tok-comment">// 単位はLerpへ渡す毎秒係数で、値が大きいほど目標位置へ速く近づく。</span></span></span>
@@ -165,10 +165,10 @@
 <span class="code-line"><span class="line-no">68</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">69</span><span class="line-src">    <span class="tok-comment">// direction / startOpen とも [GimmickParameter] の自動適用で注入されるため、</span></span></span>
 <span class="code-line"><span class="line-no">70</span><span class="line-src">    <span class="tok-comment">// IStageConfigurable（ApplyStageConfig）による手動反映は不要になった。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Updateの補間に使用する開閉アニメーション速度。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetOpen</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">021 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">021 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L71–87 — Start()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L71–87 — Start()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L71–87 — Start()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line"><span class="line-no">71</span><span class="line-src">    <span class="tok-comment">// 扉は参照される側なのでリンク解決も使わない。</span></span></span>
 <span class="code-line"><span class="line-no">72</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">73</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
@@ -186,10 +186,10 @@
 <span class="code-line"><span class="line-no">85</span><span class="line-src">    <span class="tok-comment">/// 毎フレーム、現在の開閉状態に対応する目標位置へdoorBodyを補間する。</span></span></span>
 <span class="code-line"><span class="line-no">86</span><span class="line-src">    <span class="tok-comment">/// SetOpen()でisOpenが変わった後も、closedLocalPositionを基準に滑らかに開閉させる。</span></span></span>
 <span class="code-line"><span class="line-no">87</span><span class="line-src">    <span class="tok-comment">/// doorBodyが未設定の場合は表示処理のみを終了し、ギミックの通行判定には影響させない。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>扉は参照される側なのでリンク解決も使わない。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Start → RefreshFromParameters → SetOpen</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">022 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">022 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L88–104 — Update()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L88–104 — Update()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L88–104 — Update()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">88</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
 <span class="code-line is-focus"><span class="line-no">89</span><span class="line-src">    <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">Update</span>()</span></span>
 <span class="code-line"><span class="line-no">90</span><span class="line-src">    {</span></span>
@@ -207,10 +207,10 @@
 <span class="code-line"><span class="line-no">102</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">103</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">104</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;/summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Update → Lerp</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return;</li><li>doorBody.localPosition = Vector3.Lerp(doorBody.localPosition, target, moveSpeed * Tim…</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">023 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">023 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L105–121 — SetOpen()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L105–121 — SetOpen()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L105–121 — SetOpen()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">105</span><span class="line-src">    <span class="tok-comment">/// SwitchGimmickなどの外部ギミックから扉を開閉する。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">106</span><span class="line-src">    <span class="tok-comment">/// 引数の状態を通行判定へ即座に反映し、見た目は次回以降のUpdateで目標位置へ補間する。</span></span></span>
 <span class="code-line"><span class="line-no">107</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
@@ -228,10 +228,10 @@
 <span class="code-line"><span class="line-no">119</span><span class="line-src">    <span class="tok-comment">/// &lt;returns&gt;このGateが退出を遮断する場合はtrue、それ以外はfalse。&lt;/returns&gt;</span></span></span>
 <span class="code-line"><span class="line-no">120</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-keyword">override</span> <span class="tok-keyword">bool</span> <span class="tok-function">BlocksExit</span>(<span class="tok-type">StageDirection</span> dir)</span></span>
 <span class="code-line"><span class="line-no">121</span><span class="line-src">    {</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>SwitchGimmickなどの外部ギミックから扉を開閉する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetOpen → BlocksExit</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>isOpen = open;</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">024 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">024 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L122–138 — BlocksEntry()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L122–138 — BlocksEntry()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L122–138 — BlocksEntry()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line"><span class="line-no">122</span><span class="line-src">        <span class="tok-keyword">return</span> !isOpen &amp;&amp; dir == direction;</span></span>
 <span class="code-line"><span class="line-no">123</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">124</span><span class="line-src">&nbsp;</span></span>
@@ -249,10 +249,10 @@
 <span class="code-line"><span class="line-no">136</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">137</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
 <span class="code-line"><span class="line-no">138</span><span class="line-src">    <span class="tok-comment">/// StageBuilderが[GimmickParameter]フィールドへの値設定を完了した直後に呼び出す。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">BlocksEntry → Opposite</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return !isOpen &amp;&amp; dir == direction;</li><li>return !isOpen &amp;&amp; dir == StageDirectionUtil.Opposite(direction);</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">025 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">025 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L139–155 — OnGimmickParametersApplied()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L139–155 — OnGimmickParametersApplied()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L139–155 — OnGimmickParametersApplied()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">139</span><span class="line-src">    <span class="tok-comment">/// ゲーム内InspectorでdirectionまたはstartOpenを変更した場合、</span></span></span>
 <span class="code-line is-focus"><span class="line-no">140</span><span class="line-src">    <span class="tok-comment">/// StageLiveSyncが新しいGate実体へ値を反映した後、クリック判定Proxyを作る前に実行される。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">141</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
@@ -270,10 +270,10 @@
 <span class="code-line"><span class="line-no">153</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line"><span class="line-no">154</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
 <span class="code-line"><span class="line-no">155</span><span class="line-src">    <span class="tok-comment">/// 現在のdirectionとstartOpenから、通行状態とdoorBodyの初期表示を再構築する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>ゲーム内InspectorでdirectionまたはstartOpenを変更した場合、</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">OnGimmickParametersApplied → RefreshFromParameters</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">026 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">026 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L156–172 — RefreshFromParameters()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L156–172 — RefreshFromParameters()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L156–172 — RefreshFromParameters()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">156</span><span class="line-src">    <span class="tok-comment">/// StartとOnGimmickParametersAppliedの両方から呼び、生成経路による初期化差をなくす。</span></span></span>
 <span class="code-line is-focus"><span class="line-no">157</span><span class="line-src">    <span class="tok-comment">/// 呼び出し時点の位置へ即座にスナップさせるため、エディタ上では古い向きや開閉位置が残らない。</span></span></span>
 <span class="code-line"><span class="line-no">158</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
@@ -291,10 +291,10 @@
 <span class="code-line"><span class="line-no">170</span><span class="line-src">        <span class="tok-comment">// Gateが所属するStageManagerから実際のセルサイズを取得する。</span></span></span>
 <span class="code-line"><span class="line-no">171</span><span class="line-src">        <span class="tok-comment">// 単体Prefabなど親にStageManagerが無い場合は、従来互換の既定セルサイズ2.0を使用する。</span></span></span>
 <span class="code-line"><span class="line-no">172</span><span class="line-src">        <span class="tok-type">StageManager</span> manager = <span class="tok-type">GetComponentInParent</span>&lt;<span class="tok-type">StageManager</span>&gt;();</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>StartとOnGimmickParametersAppliedの両方から呼び、生成経路による初期化差をなくす。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">RefreshFromParameters</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>isOpen = startOpen;</li><li>return;</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">027 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">027 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L173–189 — Vector3()">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L173–189 — Vector3()</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L173–189 — Vector3()</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line"><span class="line-no">173</span><span class="line-src">        <span class="tok-keyword">float</span> halfCellSize = (manager != <span class="tok-literal">null</span> ? manager.<span class="tok-type">CellSize</span> : <span class="tok-number">2.0f</span>) * <span class="tok-number">0.5f</span>;</span></span>
 <span class="code-line"><span class="line-no">174</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">175</span><span class="line-src">        <span class="tok-comment">// directionをグリッド上の単位ベクトルへ変換し、</span></span></span>
@@ -312,31 +312,31 @@
 <span class="code-line"><span class="line-no">187</span><span class="line-src">            : closedLocalPosition;</span></span>
 <span class="code-line"><span class="line-no">188</span><span class="line-src">&nbsp;</span></span>
 <span class="code-line is-focus"><span class="line-no">189</span><span class="line-src">        <span class="tok-comment">// 壁面がdirection側のセル辺に沿うよう、同じ方向変換規則でローカル回転を確定する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>directionをグリッド上の単位ベクトルへ変換し、</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>後続処理で共有する結果・状態・描画データを生成する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">ToGridOffset → Vector3</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>closedLocalPosition = new Vector3(</li><li>doorBody.localPosition = isOpen</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">028 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">028 / 032</span></footer>
   </section>
 <section class="slide slide-code" data-title="GateGimmick.cs L190–194">
-    <header class="slide-head"><span class="kicker">794-K / 実コード</span><h2>GateGimmick.cs L190–194</h2></header>
+    <header class="slide-head"><span class="kicker">実コード</span><h2>GateGimmick.cs L190–194</h2></header>
     <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</span><span>794f586</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">190</span><span class="line-src">        doorBody.localRotation = <span class="tok-type">StageDirectionUtil</span>.<span class="tok-function">ToRotation</span>(direction);</span></span>
 <span class="code-line is-focus"><span class="line-no">191</span><span class="line-src">    }</span></span>
 <span class="code-line"><span class="line-no">192</span><span class="line-src">}</span></span>
 <span class="code-line"><span class="line-no">193</span><span class="line-src">}</span></span>
 <span class="code-line"><span class="line-no">194</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">ToRotation</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>doorBody.localRotation = StageDirectionUtil.ToRotation(direction);</li></ul></div><div><h3>前後との関係</h3><p>パラメーター適用後の初期化、通行状態、開閉アニメーションを担当する。</p></div></aside></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">029 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">029 / 032</span></footer>
   </section>
 <section class="slide slide-summary" data-title="この機能を一文で捉える">
-    <header class="slide-head"><span class="kicker">794-K / まとめ</span><h2>この機能を一文で捉える</h2></header>
+    <header class="slide-head"><span class="kicker">まとめ</span><h2>この機能を一文で捉える</h2></header>
     <div class="slide-body"><p class="hero-sentence">IGimmickParameterPostProcessorを実装し、StageBuilderから適用完了通知を受け取る。 StartとOnGimmickParametersAppliedが同じRefreshFromParametersへ収束する。 初期状態は即時スナップし、プレイ中の開閉だけをUpdateの補間へ任せる。</p><div class="summary-counts"><div><strong>1</strong><span>files</span></div><div><strong>12</strong><span>code pages</span></div><div><strong>32</strong><span>slides</span></div></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">030 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">030 / 032</span></footer>
   </section>
 <section class="slide slide-check" data-title="理解確認">
-    <header class="slide-head"><span class="kicker">794-K / まとめ</span><h2>理解確認</h2></header>
+    <header class="slide-head"><span class="kicker">まとめ</span><h2>理解確認</h2></header>
     <div class="slide-body"><ol class="check-list"><li>利用者操作は最初にどのクラスへ入り、最後にどの状態を変更するか。</li><li>各クラスの関係は、継承・フィールド保持・メソッド呼び出し・イベント通知のどれか。</li><li>失敗時はどこで早期終了し、どのデータや履歴を変更しないか。</li><li>同じ規則をUI・編集確定・保存検証で共有できているか。</li><li>黄色背景のコード行が、右側の解説のどの文に対応するか。</li></ol></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">031 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">031 / 032</span></footer>
   </section>
 <section class="slide slide-sources" data-title="参照した正本">
-    <header class="slide-head"><span class="kicker">794-K / 出典</span><h2>参照した正本</h2></header>
+    <header class="slide-head"><span class="kicker">出典</span><h2>参照した正本</h2></header>
     <div class="slide-body"><div class="source-list"><p><strong>Git commits</strong><br>794f586</p><p><strong>GateGimmick.cs</strong><br>794f586:Assets/Feature/Scripts/Game/Stage/Ichimura/GateGimmick.cs</p></div></div>
-    <footer><span class="deck-name">794-K / GateGimmickのパラメーター適用後再初期化</span><span class="page-no">032 / 032</span></footer>
+    <footer><span class="deck-name">GateGimmickのパラメーター適用後再初期化</span><span class="page-no">032 / 032</span></footer>
   </section></main><script>
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
