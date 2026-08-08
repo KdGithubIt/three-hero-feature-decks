@@ -1,0 +1,344 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K — 旧2Dグリッドとプレビューの互換対応</title><style>
+:root{color-scheme:dark;--bg:#101012;--panel:#18181b;--bar:#202024;--ink:#e4e4e7;--muted:#a1a1aa;--quiet:#71717a;--line:#3f3f46;--accent:#facc15;--accent-soft:rgba(250,204,21,.11);--purple:#f0abfc;--blue:#93c5fd;--green:#bef264;--orange:#fbbf24;--teal:#7dd3fc;--red:#fda4af;--allow:#86efac;--reject:#fda4af;--slide-w:min(96vw,160vh)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{margin:0;background:#09090b;color:var(--ink);font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif}.deck{padding:2vh 0 8vh}.slide{position:relative;width:var(--slide-w);aspect-ratio:16/9;margin:0 auto 3vh;padding:4.2% 4.6% 3.5%;overflow:hidden;background:var(--bg);border:1px solid #27272a;box-shadow:0 1.2rem 4rem rgba(0,0,0,.35);scroll-snap-align:start}.slide::before{content:"";position:absolute;inset:0 auto 0 0;width:.32rem;background:var(--accent)}.slide-head{display:flex;align-items:baseline;gap:1rem;height:10%;border-bottom:1px solid var(--line)}.slide h1,.slide h2,.slide h3,.slide p{margin-top:0}.slide h1{font-size:clamp(2rem,4.1vw,4.6rem);line-height:1.14}.slide h2{margin-bottom:.6rem;font-size:clamp(1.25rem,2.25vw,2.55rem);line-height:1.15}.slide h3{margin-bottom:.45rem;color:#fafafa;font-size:clamp(.88rem,1.22vw,1.35rem)}.slide p,.slide li,.slide td,.slide th{font-size:clamp(.72rem,1.05vw,1.12rem);line-height:1.58}.slide-body{height:82%;padding-top:2.1%;min-height:0}.kicker,.eyebrow{color:var(--accent);font-size:clamp(.62rem,.8vw,.82rem);font-weight:700;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}footer{position:absolute;left:4.6%;right:4.6%;bottom:2.1%;display:flex;justify-content:space-between;color:var(--quiet);font:500 clamp(.55rem,.72vw,.74rem)/1 ui-monospace,Consolas,monospace}.cover{display:flex;flex-direction:column;justify-content:center}.cover-mark{position:absolute;right:5%;top:7%;color:#27272a;font:700 clamp(8rem,22vw,22rem)/1 ui-monospace,Consolas,monospace}.cover-copy{position:relative;max-width:76%}.cover-copy>p:last-child{color:var(--muted);font-size:clamp(1rem,1.7vw,1.8rem)}.cover-meta{position:absolute;left:4.6%;right:4.6%;bottom:8%;display:flex;gap:2rem;color:var(--muted);font:500 clamp(.65rem,.9vw,.95rem)/1.3 ui-monospace,Consolas,monospace}.lead{font-size:clamp(1rem,1.65vw,1.75rem)!important;line-height:1.5!important}.bullet-list,.number-list{display:grid;gap:.7rem;margin:.9rem 0 0;padding-left:1.35rem}.bullet-list li::marker,.number-list li::marker{color:var(--accent)}.split{display:grid;grid-template-columns:1.35fr .65fr;gap:4%;height:100%}.callout{align-self:start;padding:1.3rem;border-left:4px solid var(--line);background:var(--panel)}.callout.allow{border-color:var(--allow)}.callout.reject{border-color:var(--reject)}.callout strong{display:block;margin-bottom:.7rem;color:#fff}.table-wrap{height:100%;overflow:hidden}.data-table{width:100%;border-collapse:collapse}.data-table th{padding:.65rem .8rem;color:#fff;text-align:left;border-bottom:2px solid var(--accent)}.data-table td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid var(--line)}.data-table td:nth-child(2){color:var(--accent)}.flow-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-content:center;height:100%}.flow-node{position:relative;padding:1rem;border-top:3px solid var(--accent);background:var(--panel)}.flow-node span{position:absolute;right:.65rem;top:.35rem;color:var(--quiet);font:700 1.6rem/1 ui-monospace,monospace}.flow-node p{margin-bottom:0;color:var(--muted)}.flow-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;height:100%;align-content:center}.flow-detail-grid>div{padding:1.2rem;border-top:3px solid var(--blue);background:var(--panel)}.flow-detail-grid .failure{grid-column:1/-1;border-color:var(--reject)}.scenario-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:0;list-style:none;align-content:center;height:100%}.scenario-steps li{position:relative;padding:1rem 1rem 1rem 2.7rem;border-top:2px solid var(--accent);background:var(--panel)}.scenario-steps li span{position:absolute;left:.75rem;top:.85rem;color:var(--accent);font-weight:700}.scenario-steps li p{margin:0}.file-intro{display:flex;flex-direction:column;justify-content:center;height:100%}.path{color:var(--accent);font-family:ui-monospace,Consolas,monospace}.file-intro dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.file-intro dl div{padding:1rem;border-top:2px solid var(--line);background:var(--panel)}.file-intro dt{color:var(--muted)}.file-intro dd{margin:.4rem 0 0}.code-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(18rem,.92fr);gap:1.4%;height:100%;min-height:0}.code-pane{min-width:0;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.22)}.code-caption{display:flex;justify-content:space-between;gap:1rem;padding:.48rem .72rem;color:var(--muted);background:var(--bar);border-bottom:1px solid var(--line);font:500 clamp(.52rem,.7vw,.72rem)/1.2 ui-monospace,Consolas,monospace}.code{margin:0;padding:.45rem 0;color:var(--ink);white-space:pre;overflow:hidden;font:400 clamp(.56rem,.77vw,.8rem)/1.42 "Cascadia Mono",Consolas,monospace;tab-size:4}.code-line{display:grid;grid-template-columns:3.2rem minmax(0,1fr);min-height:1.42em;padding:0 .45rem}.line-no{padding-right:.75rem;color:var(--quiet);text-align:right;user-select:none}.line-src{min-width:0}.code-line.is-focus{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}.tok-keyword{color:var(--purple);font-weight:600}.tok-function{color:var(--blue)}.tok-type{color:var(--teal)}.tok-comment{color:#a3a3a3}.tok-string{color:var(--green)}.tok-literal,.tok-number{color:var(--orange)}.explain-pane{display:flex;flex-direction:column;gap:.65rem;min-width:0;overflow:hidden}.explain-pane>div{padding:.72rem .82rem;border-left:3px solid var(--line);background:var(--panel)}.explain-pane>div:first-child{border-color:var(--accent)}.explain-pane h3{font-size:clamp(.7rem,.9vw,.92rem)}.explain-pane p,.explain-pane li{margin-bottom:0;font-size:clamp(.56rem,.74vw,.76rem);line-height:1.42}.compact-list{display:grid;gap:.18rem;margin:0;padding-left:1rem}.compact-list li::marker{color:var(--accent)}.mono-wrap{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.number-list{counter-reset:item;list-style:none;padding:0}.number-list li{position:relative;padding:.8rem 1rem .8rem 3.2rem;border-bottom:1px solid var(--line)}.number-list li::before{counter-increment:item;content:counter(item);position:absolute;left:.8rem;color:var(--accent);font:700 1.35rem/1 ui-monospace,monospace}.hero-sentence{max-width:90%;font-size:clamp(1.15rem,2.1vw,2.25rem)!important;line-height:1.55!important}.summary-counts{display:flex;gap:3rem;margin-top:2rem}.summary-counts div{display:flex;flex-direction:column}.summary-counts strong{color:var(--accent);font:700 clamp(2rem,4vw,4.5rem)/1 ui-monospace,monospace}.summary-counts span{color:var(--muted)}.check-list{display:grid;gap:.65rem;margin:0;padding-left:1.5rem}.check-list li{padding:.5rem .75rem;border-bottom:1px solid var(--line)}.check-list li::marker{color:var(--accent);font-weight:700}.source-list{columns:2;column-gap:2rem}.source-list p{break-inside:avoid;padding-bottom:.65rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.nav{position:fixed;z-index:20;left:.6rem;top:50%;display:flex;flex-direction:column;gap:.4rem;transform:translateY(-50%)}.nav button{width:2.2rem;height:2.2rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.35rem;cursor:pointer}.nav button:hover,.nav button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}.progress{position:fixed;z-index:21;left:0;top:0;height:3px;width:0;background:var(--accent)}
+@media(max-width:900px){:root{--slide-w:100%}html{scroll-snap-type:none}.deck{padding:0}.slide{aspect-ratio:auto;min-height:100vh;margin:0;padding:4.5rem 1.2rem 3.4rem;overflow:visible}.slide-head{height:auto;align-items:flex-start;flex-direction:column;gap:.25rem}.slide-body{height:auto;min-height:75vh}.split,.code-layout,.flow-detail-grid{grid-template-columns:1fr}.code-layout{gap:1rem}.code-pane{height:auto}.code{overflow-x:auto}.explain-pane{overflow:visible}.flow-overview,.scenario-steps{grid-template-columns:1fr}.file-intro dl{grid-template-columns:1fr}.source-list{columns:1}.nav{left:auto;right:.5rem;top:.5rem;transform:none;flex-direction:row}.cover-copy{max-width:100%}.cover-mark{opacity:.3}.cover-meta{position:static;flex-direction:column;gap:.4rem;margin-top:2rem}.flow-detail-grid .failure{grid-column:auto}}
+</style></head><body><div class="progress" aria-hidden="true"></div><nav class="nav" aria-label="スライド操作"><button type="button" data-home aria-label="先頭">⌂</button><button type="button" data-prev aria-label="前へ">↑</button><button type="button" data-next aria-label="次へ">↓</button></nav><main class="deck"><section class="slide cover" data-title="旧2Dグリッドとプレビューの互換対応">
+    <div class="cover-mark">K</div>
+    <div class="cover-copy"><p class="eyebrow">THREE HERO / FEATURE DEEP DIVE</p><h1>旧2Dグリッドとプレビューの互換対応</h1><p>有限保存範囲を前提にせず、表示窓と編集高度を分離する</p></div>
+    <div class="cover-meta"><span>be793f9</span><span>初見向け全面改訂版</span><span>Graphite code theme</span></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">001 / 034</span></footer>
+  </section>
+<section class="slide slide-statement" data-title="このデッキで理解できること">
+    <header class="slide-head"><span class="kicker">K / 導入</span><h2>このデッキで理解できること</h2></header>
+    <div class="slide-body"><p class="lead">3D空間の保存データを無限に近い座標へ拡張した後も、旧2D編集画面を壊さないための表示互換を説明する。表示だけは11×11の窓に制限し、PreviewのRay判定から保存範囲の境界チェックを取り除く。</p><ul class="bullet-list"><li>変更前に何が不足していたか</li><li>どのファイルが、どの種類の関係で連携するか</li><li>利用者操作から状態変更・通知・終了までの順序</li><li>実コードの各範囲が前後の処理へどう接続するか</li><li>失敗時にどこで止まり、何を変更しないか</li></ul></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">002 / 034</span></footer>
+  </section>
+<section class="slide slide-split" data-title="変更前に起きていた問題">
+    <header class="slide-head"><span class="kicker">K / 変更前</span><h2>変更前に起きていた問題</h2></header>
+    <div class="slide-body"><div class="split"><div><h3>構造上の問題</h3><ul class="bullet-list"><li>旧2DグリッドがStageMeta.gridMin/gridMaxを保存範囲として直接使い、空間を拡張したデータを画面へ表示できなかった。</li><li>StagePreviewViewがRayの交点を有限グリッド内に制限し、3D側で有効なセルを旧Previewから選択できなかった。</li><li>CurrentFloorという名前が実際の編集高度と混在し、Y座標の変更後にクリック座標やプレビュー表示がずれる可能性があった。</li></ul></div><div class="callout reject"><strong>読み解く基準</strong><p>単なるコード追加ではなく、入力・データ・表示の不一致をどこで解消したかを見る。</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">003 / 034</span></footer>
+  </section>
+<section class="slide slide-split" data-title="変更後に成立した状態">
+    <header class="slide-head"><span class="kicker">K / 変更後</span><h2>変更後に成立した状態</h2></header>
+    <div class="slide-body"><div class="split"><div><h3>新しい責務分担</h3><ul class="bullet-list"><li>StageContentBinderは選択セル、配置Bounds中心、原点の優先順で11×11の表示窓を決める。</li><li>表示窓の外にあるデータも保存でき、旧2D画面の表示負荷とデータの保存範囲を分離する。</li><li>StagePreviewViewはEditingHeightの水平面へRayを投影し、gridMin/gridMaxによる座標制限を行わない。</li><li>StageGridViewとPreviewがEditingHeightと完全なVector3Int座標を使い、フロア変更後もクリック対象を取り違えない。</li></ul></div><div class="callout allow"><strong>完了条件</strong><p>同じ操作に対して、UI表示・編集データ・保存検証が同じ結論へ到達する。</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">004 / 034</span></footer>
+  </section>
+<section class="slide slide-table" data-title="用語を先に揃える">
+    <header class="slide-head"><span class="kicker">K / 用語</span><h2>用語を先に揃える</h2></header>
+    <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>用語</th><th>このデッキでの意味</th></tr></thead><tbody><tr><td>LegacyGridRadius</td><td>旧2D画面で一度に表示する中心からの半径。値5なので11×11の表示窓になる。</td></tr><tr><td>表示窓</td><td>保存可能範囲ではなく、旧UIの負荷と視認性を保つための一時的な表示範囲。</td></tr><tr><td>EditingHeight</td><td>旧2D・3D Previewの両方が参照する現在の編集高度。</td></tr><tr><td>StagePreviewView</td><td>カメラRayを編集平面上のセル座標へ変換するPreview実装。</td></tr></tbody></table></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">005 / 034</span></footer>
+  </section>
+<section class="slide slide-table" data-title="ファイル・クラス間の関係">
+    <header class="slide-head"><span class="kicker">K / 全体構造</span><h2>ファイル・クラス間の関係</h2></header>
+    <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>対象</th><th>関係</th><th>相手</th><th>意味</th></tr></thead><tbody><tr><td>StageContentBinder</td><td>表示窓を計算</td><td>EditSession</td><td>選択位置や配置Bounds中心を参照する。</td></tr><tr><td>StageContentBinder</td><td>GridViewへデータを渡す</td><td>StageGridView</td><td>11×11のセルと完全座標を表示へ渡す。</td></tr><tr><td>StagePreviewView</td><td>Ray投影</td><td>EditingHeight</td><td>現在の編集高度を通る水平面を作る。</td></tr><tr><td>StagePreviewView</td><td>座標変換</td><td>StageManager</td><td>WorldToGrid結果のYをEditingHeightへ揃える。</td></tr><tr><td>StageGridView</td><td>クリック座標を保持</td><td>Vector3Int capturedPosition</td><td>再描画後も完全なX/Y/Z座標で操作する。</td></tr></tbody></table></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">006 / 034</span></footer>
+  </section>
+<section class="slide slide-flow" data-title="操作から完了までの全体フロー">
+    <header class="slide-head"><span class="kicker">K / 処理フロー</span><h2>操作から完了までの全体フロー</h2></header>
+    <div class="slide-body"><div class="flow-overview"><div class="flow-node"><span>1</span><strong>旧2D画面</strong><p>表示更新を要求する</p></div><div class="flow-node"><span>2</span><strong>StageContentBinder</strong><p>11×11のセルを生成する</p></div><div class="flow-node"><span>3</span><strong>StageGridView</strong><p>セルをBindする</p></div><div class="flow-node"><span>4</span><strong>StagePreviewView</strong><p>カメラRayを編集平面へ投影する</p></div><div class="flow-node"><span>5</span><strong>利用者</strong><p>表示窓の外へ移動する</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">007 / 034</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="1. 旧2D画面 — 表示更新を要求する">
+    <header class="slide-head"><span class="kicker">K / 処理フロー</span><h2>1. 旧2D画面 — 表示更新を要求する</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>現在のSelectionと配置BoundsをEditSessionから読む。</p></div><div><h3>状態変更・出力</h3><p>表示中心が選択位置または配置中心へ決まる。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>どちらも無ければ原点中心へフォールバックする。</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">008 / 034</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="2. StageContentBinder — 11×11のセルを生成する">
+    <header class="slide-head"><span class="kicker">K / 処理フロー</span><h2>2. StageContentBinder — 11×11のセルを生成する</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>center±LegacyGridRadiusでX/Z範囲を作る。</p></div><div><h3>状態変更・出力</h3><p>保存範囲に依存しない表示窓をGridViewへ渡す。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>表示窓外のデータを削除したり切り捨てたりしない。</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">009 / 034</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="3. StageGridView — セルをBindする">
+    <header class="slide-head"><span class="kicker">K / 処理フロー</span><h2>3. StageGridView — セルをBindする</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>現在のEditingHeightを含むVector3Intをキャプチャする。</p></div><div><h3>状態変更・出力</h3><p>後から高度が変わってもクリック先を別セルへ置き換えない。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>再利用Viewは描画時点の完全座標で毎回Bindする。</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">010 / 034</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="4. StagePreviewView — カメラRayを編集平面へ投影する">
+    <header class="slide-head"><span class="kicker">K / 処理フロー</span><h2>4. StagePreviewView — カメラRayを編集平面へ投影する</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>GridToWorldでY=EditingHeightの平面を作る。</p></div><div><h3>状態変更・出力</h3><p>WorldToGrid後のセル座標を返す。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>Rayが平面と交差しない場合だけfalseを返す。</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">011 / 034</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="5. 利用者 — 表示窓の外へ移動する">
+    <header class="slide-head"><span class="kicker">K / 処理フロー</span><h2>5. 利用者 — 表示窓の外へ移動する</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>選択位置を中心に次の11×11窓を再計算する。</p></div><div><h3>状態変更・出力</h3><p>空間全体を有限配列として扱わず、必要な場所だけ表示する。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>表示窓外の保存データは保持される。</p></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">012 / 034</span></footer>
+  </section>
+<section class="slide slide-table" data-title="関連ファイルの責務">
+    <header class="slide-head"><span class="kicker">K / ファイル一覧</span><h2>関連ファイルの責務</h2></header>
+    <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>ファイル</th><th>基準</th><th>責務</th></tr></thead><tbody><tr><td>StageContentBinder.cs</td><td>be793f9</td><td>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</td></tr><tr><td>StageGridView.cs</td><td>be793f9</td><td>再利用セルViewへ完全なVector3Int座標をBindする。</td></tr><tr><td>StagePreviewView.cs</td><td>be793f9</td><td>EditingHeightの水平面へRayを投影し、有限グリッド外もセル座標へ変換する。</td></tr></tbody></table></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">013 / 034</span></footer>
+  </section>
+<section class="slide slide-scenario" data-title="具体例 1 — 遠い座標のPlacementを旧2D画面で確認する">
+    <header class="slide-head"><span class="kicker">K / 具体例</span><h2>具体例 1 — 遠い座標のPlacementを旧2D画面で確認する</h2></header>
+    <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>配置全体のBounds中心を求める</p></li><li><span>2</span><p>中心から11×11の窓を作る</p></li><li><span>3</span><p>対象Placementを含む窓が表示される</p></li><li><span>4</span><p>表示窓外のデータは削除されない</p></li></ol></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">014 / 034</span></footer>
+  </section>
+<section class="slide slide-scenario" data-title="具体例 2 — 負のEditingHeightでクリックする">
+    <header class="slide-head"><span class="kicker">K / 具体例</span><h2>具体例 2 — 負のEditingHeightでクリックする</h2></header>
+    <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>編集高度を負の値へ変更する</p></li><li><span>2</span><p>PreviewがそのYの水平面を作る</p></li><li><span>3</span><p>Ray交点をWorldToGridする</p></li><li><span>4</span><p>クリック座標のYがEditingHeightに揃う</p></li></ol></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">015 / 034</span></footer>
+  </section>
+<section class="slide slide-pitfalls" data-title="実装を読むときの注意点">
+    <header class="slide-head"><span class="kicker">K / 注意点</span><h2>実装を読むときの注意点</h2></header>
+    <div class="slide-body"><ul class="number-list"><li>LegacyGridRadiusは保存データの上限ではない。旧2D UIの表示負荷を制御する値である。</li><li>PreviewのRay判定からgridMin/gridMaxを削除しても、平面との交差判定自体は残す。</li><li>CurrentFloorという古い名前を残すと、EditingHeightとStageMeta.floorCountを混同しやすい。</li><li>表示窓を再構築してもEditSessionのPlacementやUndo履歴を削除しない。</li></ul></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">016 / 034</span></footer>
+  </section>
+<section class="slide slide-file" data-title="StageContentBinder.cs">
+    <header class="slide-head"><span class="kicker">K / be793f9</span><h2>StageContentBinder.cs</h2></header>
+    <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</p><p class="lead">旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>7 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">017 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageContentBinder.cs L16–27 — class StageContentBinder">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageContentBinder.cs L16–27 — class StageContentBinder</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">16</span><span class="line-src">{</span></span>
+<span class="code-line"><span class="line-no">17</span><span class="line-src">    [<span class="tok-function">AddComponentMenu</span>(<span class="tok-string">&quot;Ichimura/UI/Stage Content Binder&quot;</span>)]</span></span>
+<span class="code-line is-focus"><span class="line-no">18</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-keyword">sealed</span> <span class="tok-keyword">class</span> <span class="tok-type">StageContentBinder</span> : <span class="tok-type">StageEditorControllerBindingBase</span></span></span>
+<span class="code-line"><span class="line-no">19</span><span class="line-src">    {</span></span>
+<span class="code-line is-focus"><span class="line-no">20</span><span class="line-src">        <span class="tok-comment">// 旧2Dグリッドは無限平面を一度に生成できないため、編集中心の周囲だけを表示する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">21</span><span class="line-src">        <span class="tok-comment">// この値は保存データの制約ではなく、旧UIの表示負荷を一定に保つための表示半径である。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">22</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">const</span> <span class="tok-keyword">int</span> <span class="tok-type">LegacyGridRadius</span> = <span class="tok-number">5</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">23</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">24</span><span class="line-src">        [<span class="tok-function">Header</span>(<span class="tok-string">&quot;Views&quot;</span>)]</span></span>
+<span class="code-line"><span class="line-no">25</span><span class="line-src">        [<span class="tok-function">Tooltip</span>(<span class="tok-string">&quot;現在の階層を2Dセルとして表示するグリッド View。&quot;</span>)]</span></span>
+<span class="code-line"><span class="line-no">26</span><span class="line-src">        [<span class="tok-type">SerializeField</span>] <span class="tok-keyword">private</span> <span class="tok-type">StageGridView</span> gridView;</span></span>
+<span class="code-line"><span class="line-no">27</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>旧2Dグリッドは無限平面を一度に生成できないため、編集中心の周囲だけを表示する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">AddComponentMenu → Header → Tooltip</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">018 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageContentBinder.cs L144–160">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageContentBinder.cs L144–160</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">144</span><span class="line-src">            <span class="tok-comment">// セッションが無い初期状態や View 未接続時はグリッド更新だけをスキップする。</span></span></span>
+<span class="code-line"><span class="line-no">145</span><span class="line-src">            <span class="tok-comment">// プレビュー側の更新は独立しているため、この条件の外で続ける。</span></span></span>
+<span class="code-line"><span class="line-no">146</span><span class="line-src">            <span class="tok-keyword">if</span> (<span class="tok-type">Controller</span>.<span class="tok-type">Session</span> != <span class="tok-literal">null</span> &amp;&amp; gridView != <span class="tok-literal">null</span>)</span></span>
+<span class="code-line"><span class="line-no">147</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">148</span><span class="line-src">                <span class="tok-type">EditSession</span> session = <span class="tok-type">Controller</span>.<span class="tok-type">Session</span>;</span></span>
+<span class="code-line"><span class="line-no">149</span><span class="line-src">                <span class="tok-keyword">var</span> cells = <span class="tok-keyword">new</span> <span class="tok-type">List</span>&lt;<span class="tok-type">StageGridCellViewData</span>&gt;();</span></span>
+<span class="code-line"><span class="line-no">150</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">151</span><span class="line-src">                <span class="tok-comment">// 旧2D画面には固定範囲という概念を残さず、選択セルまたは配置全体の中心を基準に</span></span></span>
+<span class="code-line is-focus"><span class="line-no">152</span><span class="line-src">                <span class="tok-comment">// 11x11の表示窓を組み立てる。表示窓の外にもデータは保持でき、保存も妨げない。</span></span></span>
+<span class="code-line"><span class="line-no">153</span><span class="line-src">                <span class="tok-function">ResolveLegacyGridWindow</span>(session, <span class="tok-keyword">out</span> <span class="tok-type">Vector2Int</span> gridMin, <span class="tok-keyword">out</span> <span class="tok-type">Vector2Int</span> gridMax);</span></span>
+<span class="code-line"><span class="line-no">154</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">155</span><span class="line-src">                <span class="tok-comment">// UI の上段を大きい Z、左端を小さい X にする順序で全セルを並べる。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">156</span><span class="line-src">                <span class="tok-comment">// EditingHeight は座標Yに相当し、グリッドには現在編集中の高さだけを表示する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">157</span><span class="line-src">                <span class="tok-keyword">for</span> (<span class="tok-keyword">int</span> z = gridMax.y; z &gt;= gridMin.y; z--)</span></span>
+<span class="code-line"><span class="line-no">158</span><span class="line-src">                {</span></span>
+<span class="code-line is-focus"><span class="line-no">159</span><span class="line-src">                    <span class="tok-keyword">for</span> (<span class="tok-keyword">int</span> x = gridMin.x; x &lt;= gridMax.x; x++)</span></span>
+<span class="code-line"><span class="line-no">160</span><span class="line-src">                    {</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>セッションが無い初期状態や View 未接続時はグリッド更新だけをスキップする。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>対象コレクションまたは入力状態を順に走査する。</li><li>後続処理で共有する結果・状態・描画データを生成する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">ResolveLegacyGridWindow</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">019 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageContentBinder.cs L161–176 — Vector3Int()">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageContentBinder.cs L161–176 — Vector3Int()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">161</span><span class="line-src">                        <span class="tok-keyword">var</span> gridPosition = <span class="tok-keyword">new</span> <span class="tok-function">Vector3Int</span>(x, <span class="tok-type">Controller</span>.<span class="tok-type">EditingHeight</span>, z);</span></span>
+<span class="code-line is-focus"><span class="line-no">162</span><span class="line-src">                        <span class="tok-comment">// View がモデルを参照せずに済むよう、文字列と選択状態までここで確定する。</span></span></span>
+<span class="code-line"><span class="line-no">163</span><span class="line-src">                        cells.<span class="tok-function">Add</span>(<span class="tok-keyword">new</span> <span class="tok-function">StageGridCellViewData</span>(</span></span>
+<span class="code-line"><span class="line-no">164</span><span class="line-src">                            gridPosition,</span></span>
+<span class="code-line"><span class="line-no">165</span><span class="line-src">                            <span class="tok-type">StageEditorDisplay</span>.<span class="tok-function">CellLabel</span>(session, gridPosition),</span></span>
+<span class="code-line"><span class="line-no">166</span><span class="line-src">                            session.<span class="tok-type">Current</span>.<span class="tok-type">HasCell</span> &amp;&amp; session.<span class="tok-type">Current</span>.<span class="tok-type">CellPosition</span> == gridPosition));</span></span>
+<span class="code-line"><span class="line-no">167</span><span class="line-src">                    }</span></span>
+<span class="code-line"><span class="line-no">168</span><span class="line-src">                }</span></span>
+<span class="code-line"><span class="line-no">169</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">170</span><span class="line-src">                gridView.<span class="tok-function">Render</span>(</span></span>
+<span class="code-line is-focus"><span class="line-no">171</span><span class="line-src">                    gridMin,</span></span>
+<span class="code-line is-focus"><span class="line-no">172</span><span class="line-src">                    gridMax,</span></span>
+<span class="code-line"><span class="line-no">173</span><span class="line-src">                    cells,</span></span>
+<span class="code-line is-focus"><span class="line-no">174</span><span class="line-src">                    <span class="tok-comment">// セル選択後の編集状態更新は Controller に一任する。</span></span></span>
+<span class="code-line"><span class="line-no">175</span><span class="line-src">                    <span class="tok-type">Controller</span>.<span class="tok-type">HandleCellClicked</span>);</span></span>
+<span class="code-line"><span class="line-no">176</span><span class="line-src">            }</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>View がモデルを参照せずに済むよう、文字列と選択状態までここで確定する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>後続処理で共有する結果・状態・描画データを生成する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Vector3Int → Add → StageGridCellViewData → CellLabel → Render</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>cells.Add(new StageGridCellViewData(</li></ul></div><div><h3>前後との関係</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">020 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageContentBinder.cs L201–209">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageContentBinder.cs L201–209</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">201</span><span class="line-src">                    generatedRoot,</span></span>
+<span class="code-line"><span class="line-no">202</span><span class="line-src">                    <span class="tok-type">Controller</span>.<span class="tok-type">Session</span>,</span></span>
+<span class="code-line"><span class="line-no">203</span><span class="line-src">                    showPreview,</span></span>
+<span class="code-line"><span class="line-no">204</span><span class="line-src">                    previewManager,</span></span>
+<span class="code-line is-focus"><span class="line-no">205</span><span class="line-src">                    <span class="tok-type">Controller</span>.<span class="tok-type">EditingHeight</span>);</span></span>
+<span class="code-line"><span class="line-no">206</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">207</span><span class="line-src">            <span class="tok-function">RefreshPreviewSelectionHighlight</span>();</span></span>
+<span class="code-line"><span class="line-no">208</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">209</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">RefreshPreviewSelectionHighlight</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">021 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageContentBinder.cs L282–298 — ResolveLegacyGridWindow()">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageContentBinder.cs L282–298 — ResolveLegacyGridWindow()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">282</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">283</span><span class="line-src">            <span class="tok-keyword">if</span> (target != <span class="tok-literal">null</span> &amp;&amp; target.activeSelf != active)</span></span>
+<span class="code-line"><span class="line-no">284</span><span class="line-src">                target.<span class="tok-function">SetActive</span>(active);</span></span>
+<span class="code-line"><span class="line-no">285</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">286</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">287</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">288</span><span class="line-src">        <span class="tok-comment">/// 旧2Dグリッドへ表示する有限範囲を決定する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">289</span><span class="line-src">        <span class="tok-comment">/// 選択中セルを最優先し、未選択なら全PlacementのBounds中心、完全な空なら原点を中心にする。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">290</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">291</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;session&quot;&gt;現在の編集セッション。配置Boundsと選択状態を参照する。&lt;/param&gt;</span></span></span>
+<span class="code-line"><span class="line-no">292</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;minimum&quot;&gt;表示窓の最小X/Z。保存範囲を意味しない。&lt;/param&gt;</span></span></span>
+<span class="code-line"><span class="line-no">293</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;maximum&quot;&gt;表示窓の最大X/Z。保存範囲を意味しない。&lt;/param&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">294</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">static</span> <span class="tok-keyword">void</span> <span class="tok-function">ResolveLegacyGridWindow</span>(</span></span>
+<span class="code-line"><span class="line-no">295</span><span class="line-src">            <span class="tok-type">EditSession</span> session,</span></span>
+<span class="code-line"><span class="line-no">296</span><span class="line-src">            <span class="tok-keyword">out</span> <span class="tok-type">Vector2Int</span> minimum,</span></span>
+<span class="code-line"><span class="line-no">297</span><span class="line-src">            <span class="tok-keyword">out</span> <span class="tok-type">Vector2Int</span> maximum)</span></span>
+<span class="code-line"><span class="line-no">298</span><span class="line-src">        {</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>状態変更をView、Unityオブジェクト、または購読側へ反映する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetActive → ResolveLegacyGridWindow</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>target.SetActive(active);</li></ul></div><div><h3>前後との関係</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">022 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageContentBinder.cs L299–315 — Vector2Int()">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageContentBinder.cs L299–315 — Vector2Int()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">299</span><span class="line-src">            <span class="tok-type">Vector2Int</span> center = <span class="tok-type">Vector2Int</span>.zero;</span></span>
+<span class="code-line"><span class="line-no">300</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">301</span><span class="line-src">            <span class="tok-comment">// セル選択中は、現在操作している場所が表示窓から外れないよう選択位置を中心にする。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">302</span><span class="line-src">            <span class="tok-keyword">if</span> (session.<span class="tok-type">Current</span>.<span class="tok-type">HasCell</span>)</span></span>
+<span class="code-line"><span class="line-no">303</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">304</span><span class="line-src">                center = <span class="tok-keyword">new</span> <span class="tok-function">Vector2Int</span>(</span></span>
+<span class="code-line"><span class="line-no">305</span><span class="line-src">                    session.<span class="tok-type">Current</span>.<span class="tok-type">CellPosition</span>.x,</span></span>
+<span class="code-line"><span class="line-no">306</span><span class="line-src">                    session.<span class="tok-type">Current</span>.<span class="tok-type">CellPosition</span>.z);</span></span>
+<span class="code-line"><span class="line-no">307</span><span class="line-src">            }</span></span>
+<span class="code-line is-focus"><span class="line-no">308</span><span class="line-src">            <span class="tok-comment">// 未選択時は配置全体の中心へ寄せ、既存データを旧画面でも見つけやすくする。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">309</span><span class="line-src">            <span class="tok-keyword">else</span> <span class="tok-keyword">if</span> (session.<span class="tok-function">TryGetPlacementCellBounds</span>(<span class="tok-keyword">out</span> <span class="tok-type">BoundsInt</span> bounds))</span></span>
+<span class="code-line"><span class="line-no">310</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">311</span><span class="line-src">                center = <span class="tok-keyword">new</span> <span class="tok-function">Vector2Int</span>(</span></span>
+<span class="code-line"><span class="line-no">312</span><span class="line-src">                    bounds.min.x + (bounds.size.x - <span class="tok-number">1</span>) / <span class="tok-number">2</span>,</span></span>
+<span class="code-line"><span class="line-no">313</span><span class="line-src">                    bounds.min.z + (bounds.size.z - <span class="tok-number">1</span>) / <span class="tok-number">2</span>);</span></span>
+<span class="code-line"><span class="line-no">314</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">315</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>セル選択中は、現在操作している場所が表示窓から外れないよう選択位置を中心にする。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>後続処理で共有する結果・状態・描画データを生成する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Vector2Int → TryGetPlacementCellBounds</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>center = new Vector2Int(</li></ul></div><div><h3>前後との関係</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">023 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageContentBinder.cs L316–321">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageContentBinder.cs L316–321</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">316</span><span class="line-src">            minimum = center - <span class="tok-type">Vector2Int</span>.one * <span class="tok-type">LegacyGridRadius</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">317</span><span class="line-src">            maximum = center + <span class="tok-type">Vector2Int</span>.one * <span class="tok-type">LegacyGridRadius</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">318</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">319</span><span class="line-src">    }</span></span>
+<span class="code-line"><span class="line-no">320</span><span class="line-src">}</span></span>
+<span class="code-line"><span class="line-no">321</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>minimum = center - Vector2Int.one * LegacyGridRadius;</li><li>maximum = center + Vector2Int.one * LegacyGridRadius;</li></ul></div><div><h3>前後との関係</h3><p>旧2D画面の表示窓を選択・配置中心から決め、GridViewとPreviewへ編集高度を渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">024 / 034</span></footer>
+  </section>
+<section class="slide slide-file" data-title="StageGridView.cs">
+    <header class="slide-head"><span class="kicker">K / be793f9</span><h2>StageGridView.cs</h2></header>
+    <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageGridView.cs</p><p class="lead">再利用セルViewへ完全なVector3Int座標をBindする。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>1 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">025 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StageGridView.cs L102–110">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StageGridView.cs L102–110</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageGridView.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">102</span><span class="line-src">                view.<span class="tok-function">SetLabel</span>(data.<span class="tok-type">Label</span>);</span></span>
+<span class="code-line"><span class="line-no">103</span><span class="line-src">                view.<span class="tok-function">SetSelected</span>(data.<span class="tok-type">IsSelected</span>);</span></span>
+<span class="code-line"><span class="line-no">104</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">105</span><span class="line-src">                <span class="tok-comment">// 同じセルViewを別フロアでも再利用するため、描画時点の完全座標で毎回再Bindする。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">106</span><span class="line-src">                <span class="tok-comment">// これにより、描画後にEditingHeightが変化してもクリック座標は置き換わらない。</span></span></span>
+<span class="code-line"><span class="line-no">107</span><span class="line-src">                <span class="tok-type">Vector3Int</span> capturedPosition = data.<span class="tok-type">Position</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">108</span><span class="line-src">                view.<span class="tok-function">Bind</span>(() =&gt; cellClicked?.<span class="tok-function">Invoke</span>(capturedPosition));</span></span>
+<span class="code-line"><span class="line-no">109</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">110</span><span class="line-src">        }</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>同じセルViewを別フロアでも再利用するため、描画時点の完全座標で毎回再Bindする。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>状態変更をView、Unityオブジェクト、または購読側へ反映する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetLabel → SetSelected → Bind → Invoke</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>view.Bind(() =&gt; cellClicked?.Invoke(capturedPosition));</li></ul></div><div><h3>前後との関係</h3><p>再利用セルViewへ完全なVector3Int座標をBindする。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">026 / 034</span></footer>
+  </section>
+<section class="slide slide-file" data-title="StagePreviewView.cs">
+    <header class="slide-head"><span class="kicker">K / be793f9</span><h2>StagePreviewView.cs</h2></header>
+    <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StagePreviewView.cs</p><p class="lead">EditingHeightの水平面へRayを投影し、有限グリッド外もセル座標へ変換する。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>4 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">027 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StagePreviewView.cs L155–165 — Awake()">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StagePreviewView.cs L155–165 — Awake()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StagePreviewView.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">155</span><span class="line-src">        <span class="tok-comment">/// 表示実体の解決は、選択表示と同じくStageContentBinderからControllerへ委ねる。</span></span></span>
+<span class="code-line"><span class="line-no">156</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">157</span><span class="line-src">        <span class="tok-keyword">public</span> <span class="tok-keyword">event</span> <span class="tok-type">Action</span>&lt;<span class="tok-keyword">string</span>&gt; <span class="tok-type">PlacementHovered</span>;</span></span>
+<span class="code-line"><span class="line-no">158</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">159</span><span class="line-src">        <span class="tok-comment">// Placementが無い場所を現在の編集高度へ変換するため、Binderから受け取る座標情報。</span></span></span>
+<span class="code-line"><span class="line-no">160</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-type">StageManager</span> gridManager;</span></span>
+<span class="code-line is-focus"><span class="line-no">161</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">int</span> editingHeight;</span></span>
+<span class="code-line"><span class="line-no">162</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">163</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">Awake</span>()</span></span>
+<span class="code-line"><span class="line-no">164</span><span class="line-src">        {</span></span>
+<span class="code-line is-focus"><span class="line-no">165</span><span class="line-src">            <span class="tok-keyword">if</span> (frameAllButton != <span class="tok-literal">null</span>)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>表示実体の解決は、選択表示と同じくStageContentBinderからControllerへ委ねる。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Awake</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>EditingHeightの水平面へRayを投影し、有限グリッド外もセル座標へ変換する。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">028 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StagePreviewView.cs L259–271">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StagePreviewView.cs L259–271</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StagePreviewView.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">259</span><span class="line-src">            <span class="tok-type">Transform</span> root,</span></span>
+<span class="code-line"><span class="line-no">260</span><span class="line-src">            <span class="tok-keyword">object</span> identity,</span></span>
+<span class="code-line"><span class="line-no">261</span><span class="line-src">            <span class="tok-keyword">bool</span> isVisible,</span></span>
+<span class="code-line"><span class="line-no">262</span><span class="line-src">            <span class="tok-type">StageManager</span> manager,</span></span>
+<span class="code-line is-focus"><span class="line-no">263</span><span class="line-src">            <span class="tok-keyword">int</span> height)</span></span>
+<span class="code-line"><span class="line-no">264</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">265</span><span class="line-src">            generatedRoot = hasContent ? root : <span class="tok-literal">null</span>;</span></span>
+<span class="code-line"><span class="line-no">266</span><span class="line-src">            gridManager = manager;</span></span>
+<span class="code-line is-focus"><span class="line-no">267</span><span class="line-src">            editingHeight = height;</span></span>
+<span class="code-line"><span class="line-no">268</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">269</span><span class="line-src">            <span class="tok-keyword">if</span> (!<span class="tok-function">ReferenceEquals</span>(stageIdentity, identity))</span></span>
+<span class="code-line"><span class="line-no">270</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">271</span><span class="line-src">                stageIdentity = identity;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>EditingHeightの水平面へRayを投影し、有限グリッド外もセル座標へ変換する。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">ReferenceEquals</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>generatedRoot = hasContent ? root : null;</li><li>gridManager = manager;</li><li>editingHeight = height;</li><li>stageIdentity = identity;</li></ul></div><div><h3>前後との関係</h3><p>EditingHeightの水平面へRayを投影し、有限グリッド外もセル座標へ変換する。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">029 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StagePreviewView.cs L753–769 — TryResolveCell()">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StagePreviewView.cs L753–769 — TryResolveCell()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StagePreviewView.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">753</span><span class="line-src">                hoverHighlighter.<span class="tok-function">Clear</span>();</span></span>
+<span class="code-line"><span class="line-no">754</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">755</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">756</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">757</span><span class="line-src">        <span class="tok-comment">/// カメラRayと現在の編集高度の水平面を交差させ、セル座標へ変換する。</span></span></span>
+<span class="code-line"><span class="line-no">758</span><span class="line-src">        <span class="tok-comment">/// Planeは座標計算専用であり、GameObject・描画Mesh・Colliderは生成しない。</span></span></span>
+<span class="code-line"><span class="line-no">759</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">760</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;ray&quot;&gt;プレビューカメラからクリック位置へ伸ばしたRay。&lt;/param&gt;</span></span></span>
+<span class="code-line"><span class="line-no">761</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;cellPosition&quot;&gt;成功時の完全なX/Y/Zセル座標。&lt;/param&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">762</span><span class="line-src">        <span class="tok-comment">/// &lt;returns&gt;現在の編集高度を通る水平面へRayが到達した場合はtrue。&lt;/returns&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">763</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">bool</span> <span class="tok-function">TryResolveCell</span>(<span class="tok-type">Ray</span> ray, <span class="tok-keyword">out</span> <span class="tok-type">Vector3Int</span> cellPosition)</span></span>
+<span class="code-line"><span class="line-no">764</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">765</span><span class="line-src">            cellPosition = <span class="tok-keyword">default</span>;</span></span>
+<span class="code-line"><span class="line-no">766</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">767</span><span class="line-src">            <span class="tok-keyword">if</span> (gridManager == <span class="tok-literal">null</span>)</span></span>
+<span class="code-line is-focus"><span class="line-no">768</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-literal">false</span>;</span></span>
+<span class="code-line"><span class="line-no">769</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Clear → TryResolveCell</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>hoverHighlighter.Clear();</li><li>cellPosition = default;</li><li>return false;</li></ul></div><div><h3>前後との関係</h3><p>EditingHeightの水平面へRayを投影し、有限グリッド外もセル座標へ変換する。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">030 / 034</span></footer>
+  </section>
+<section class="slide slide-code" data-title="StagePreviewView.cs L770–783 — Plane()">
+    <header class="slide-head"><span class="kicker">K / 実コード</span><h2>StagePreviewView.cs L770–783 — Plane()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StagePreviewView.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">770</span><span class="line-src">            <span class="tok-type">Vector3</span> floorOrigin =</span></span>
+<span class="code-line is-focus"><span class="line-no">771</span><span class="line-src">                gridManager.<span class="tok-function">GridToWorld</span>(<span class="tok-keyword">new</span> <span class="tok-function">Vector3Int</span>(<span class="tok-number">0</span>, editingHeight, <span class="tok-number">0</span>));</span></span>
+<span class="code-line"><span class="line-no">772</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">773</span><span class="line-src">            <span class="tok-comment">// 法線を上向きにすることで、現在の編集高度と同じY座標を通る水平面を表す。</span></span></span>
+<span class="code-line"><span class="line-no">774</span><span class="line-src">            <span class="tok-keyword">var</span> floorPlane = <span class="tok-keyword">new</span> <span class="tok-function">Plane</span>(<span class="tok-type">Vector3</span>.up, floorOrigin);</span></span>
+<span class="code-line is-focus"><span class="line-no">775</span><span class="line-src">            <span class="tok-keyword">if</span> (!floorPlane.<span class="tok-function">Raycast</span>(ray, <span class="tok-keyword">out</span> <span class="tok-keyword">float</span> distance))</span></span>
+<span class="code-line is-focus"><span class="line-no">776</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-literal">false</span>;</span></span>
+<span class="code-line"><span class="line-no">777</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">778</span><span class="line-src">            <span class="tok-type">Vector3Int</span> resolved = gridManager.<span class="tok-function">WorldToGrid</span>(ray.<span class="tok-function">GetPoint</span>(distance));</span></span>
+<span class="code-line is-focus"><span class="line-no">779</span><span class="line-src">            resolved.y = editingHeight;</span></span>
+<span class="code-line"><span class="line-no">780</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">781</span><span class="line-src">            cellPosition = resolved;</span></span>
+<span class="code-line"><span class="line-no">782</span><span class="line-src">            <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;</span></span>
+<span class="code-line"><span class="line-no">783</span><span class="line-src">        }</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>法線を上向きにすることで、現在の編集高度と同じY座標を通る水平面を表す。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>後続処理で共有する結果・状態・描画データを生成する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">GridToWorld → Vector3Int → Plane → Raycast → WorldToGrid → GetPoint</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return false;</li><li>resolved.y = editingHeight;</li><li>cellPosition = resolved;</li><li>return true;</li></ul></div><div><h3>前後との関係</h3><p>EditingHeightの水平面へRayを投影し、有限グリッド外もセル座標へ変換する。</p></div></aside></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">031 / 034</span></footer>
+  </section>
+<section class="slide slide-summary" data-title="この機能を一文で捉える">
+    <header class="slide-head"><span class="kicker">K / まとめ</span><h2>この機能を一文で捉える</h2></header>
+    <div class="slide-body"><p class="hero-sentence">StageContentBinderは選択セル、配置Bounds中心、原点の優先順で11×11の表示窓を決める。 表示窓の外にあるデータも保存でき、旧2D画面の表示負荷とデータの保存範囲を分離する。 StagePreviewViewはEditingHeightの水平面へRayを投影し、gridMin/gridMaxによる座標制限を行わない。 StageGridViewとPreviewがEditingHeightと完全なVector3Int座標を使い、フロア変更後もクリック対象を取り違えない。</p><div class="summary-counts"><div><strong>3</strong><span>files</span></div><div><strong>12</strong><span>code pages</span></div><div><strong>34</strong><span>slides</span></div></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">032 / 034</span></footer>
+  </section>
+<section class="slide slide-check" data-title="理解確認">
+    <header class="slide-head"><span class="kicker">K / まとめ</span><h2>理解確認</h2></header>
+    <div class="slide-body"><ol class="check-list"><li>利用者操作は最初にどのクラスへ入り、最後にどの状態を変更するか。</li><li>各クラスの関係は、継承・フィールド保持・メソッド呼び出し・イベント通知のどれか。</li><li>失敗時はどこで早期終了し、どのデータや履歴を変更しないか。</li><li>同じ規則をUI・編集確定・保存検証で共有できているか。</li><li>黄色背景のコード行が、右側の解説のどの文に対応するか。</li></ol></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">033 / 034</span></footer>
+  </section>
+<section class="slide slide-sources" data-title="参照した正本">
+    <header class="slide-head"><span class="kicker">K / 出典</span><h2>参照した正本</h2></header>
+    <div class="slide-body"><div class="source-list"><p><strong>Git commits</strong><br>be793f9</p><p><strong>StageContentBinder.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageContentBinder.cs</p><p><strong>StageGridView.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StageGridView.cs</p><p><strong>StagePreviewView.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/StagePreviewView.cs</p></div></div>
+    <footer><span class="deck-name">K / 旧2Dグリッドとプレビューの互換対応</span><span class="page-no">034 / 034</span></footer>
+  </section></main><script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const progress = document.querySelector('.progress');
+  const jump = (delta) => {
+    const current = slides.reduce((best, slide, index) => Math.abs(slide.getBoundingClientRect().top) < Math.abs(slides[best].getBoundingClientRect().top) ? index : best, 0);
+    slides[Math.max(0, Math.min(slides.length - 1, current + delta))].scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  document.querySelector('[data-prev]').addEventListener('click', () => jump(-1));
+  document.querySelector('[data-next]').addEventListener('click', () => jump(1));
+  document.querySelector('[data-home]').addEventListener('click', () => slides[0].scrollIntoView({behavior:'smooth'}));
+  addEventListener('keydown', (event) => {
+    if (['ArrowRight','ArrowDown','PageDown','j','J'].includes(event.key)) { event.preventDefault(); jump(1); }
+    if (['ArrowLeft','ArrowUp','PageUp','k','K'].includes(event.key)) { event.preventDefault(); jump(-1); }
+    if (event.key === 'Home') slides[0].scrollIntoView({behavior:'smooth'});
+    if (event.key === 'End') slides.at(-1).scrollIntoView({behavior:'smooth'});
+  });
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? scrollY / max * 100 : 100) + '%';
+  };
+  addEventListener('scroll', update, {passive:true}); update();
+})();
+</script></body></html>

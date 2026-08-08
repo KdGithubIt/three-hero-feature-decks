@@ -1,0 +1,578 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J — Inspector常設化と明示的な開閉</title><style>
+:root{color-scheme:dark;--bg:#101012;--panel:#18181b;--bar:#202024;--ink:#e4e4e7;--muted:#a1a1aa;--quiet:#71717a;--line:#3f3f46;--accent:#facc15;--accent-soft:rgba(250,204,21,.11);--purple:#f0abfc;--blue:#93c5fd;--green:#bef264;--orange:#fbbf24;--teal:#7dd3fc;--red:#fda4af;--allow:#86efac;--reject:#fda4af;--slide-w:min(96vw,160vh)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}body{margin:0;background:#09090b;color:var(--ink);font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif}.deck{padding:2vh 0 8vh}.slide{position:relative;width:var(--slide-w);aspect-ratio:16/9;margin:0 auto 3vh;padding:4.2% 4.6% 3.5%;overflow:hidden;background:var(--bg);border:1px solid #27272a;box-shadow:0 1.2rem 4rem rgba(0,0,0,.35);scroll-snap-align:start}.slide::before{content:"";position:absolute;inset:0 auto 0 0;width:.32rem;background:var(--accent)}.slide-head{display:flex;align-items:baseline;gap:1rem;height:10%;border-bottom:1px solid var(--line)}.slide h1,.slide h2,.slide h3,.slide p{margin-top:0}.slide h1{font-size:clamp(2rem,4.1vw,4.6rem);line-height:1.14}.slide h2{margin-bottom:.6rem;font-size:clamp(1.25rem,2.25vw,2.55rem);line-height:1.15}.slide h3{margin-bottom:.45rem;color:#fafafa;font-size:clamp(.88rem,1.22vw,1.35rem)}.slide p,.slide li,.slide td,.slide th{font-size:clamp(.72rem,1.05vw,1.12rem);line-height:1.58}.slide-body{height:82%;padding-top:2.1%;min-height:0}.kicker,.eyebrow{color:var(--accent);font-size:clamp(.62rem,.8vw,.82rem);font-weight:700;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}footer{position:absolute;left:4.6%;right:4.6%;bottom:2.1%;display:flex;justify-content:space-between;color:var(--quiet);font:500 clamp(.55rem,.72vw,.74rem)/1 ui-monospace,Consolas,monospace}.cover{display:flex;flex-direction:column;justify-content:center}.cover-mark{position:absolute;right:5%;top:7%;color:#27272a;font:700 clamp(8rem,22vw,22rem)/1 ui-monospace,Consolas,monospace}.cover-copy{position:relative;max-width:76%}.cover-copy>p:last-child{color:var(--muted);font-size:clamp(1rem,1.7vw,1.8rem)}.cover-meta{position:absolute;left:4.6%;right:4.6%;bottom:8%;display:flex;gap:2rem;color:var(--muted);font:500 clamp(.65rem,.9vw,.95rem)/1.3 ui-monospace,Consolas,monospace}.lead{font-size:clamp(1rem,1.65vw,1.75rem)!important;line-height:1.5!important}.bullet-list,.number-list{display:grid;gap:.7rem;margin:.9rem 0 0;padding-left:1.35rem}.bullet-list li::marker,.number-list li::marker{color:var(--accent)}.split{display:grid;grid-template-columns:1.35fr .65fr;gap:4%;height:100%}.callout{align-self:start;padding:1.3rem;border-left:4px solid var(--line);background:var(--panel)}.callout.allow{border-color:var(--allow)}.callout.reject{border-color:var(--reject)}.callout strong{display:block;margin-bottom:.7rem;color:#fff}.table-wrap{height:100%;overflow:hidden}.data-table{width:100%;border-collapse:collapse}.data-table th{padding:.65rem .8rem;color:#fff;text-align:left;border-bottom:2px solid var(--accent)}.data-table td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid var(--line)}.data-table td:nth-child(2){color:var(--accent)}.flow-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-content:center;height:100%}.flow-node{position:relative;padding:1rem;border-top:3px solid var(--accent);background:var(--panel)}.flow-node span{position:absolute;right:.65rem;top:.35rem;color:var(--quiet);font:700 1.6rem/1 ui-monospace,monospace}.flow-node p{margin-bottom:0;color:var(--muted)}.flow-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;height:100%;align-content:center}.flow-detail-grid>div{padding:1.2rem;border-top:3px solid var(--blue);background:var(--panel)}.flow-detail-grid .failure{grid-column:1/-1;border-color:var(--reject)}.scenario-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:0;list-style:none;align-content:center;height:100%}.scenario-steps li{position:relative;padding:1rem 1rem 1rem 2.7rem;border-top:2px solid var(--accent);background:var(--panel)}.scenario-steps li span{position:absolute;left:.75rem;top:.85rem;color:var(--accent);font-weight:700}.scenario-steps li p{margin:0}.file-intro{display:flex;flex-direction:column;justify-content:center;height:100%}.path{color:var(--accent);font-family:ui-monospace,Consolas,monospace}.file-intro dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.file-intro dl div{padding:1rem;border-top:2px solid var(--line);background:var(--panel)}.file-intro dt{color:var(--muted)}.file-intro dd{margin:.4rem 0 0}.code-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(18rem,.92fr);gap:1.4%;height:100%;min-height:0}.code-pane{min-width:0;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.22)}.code-caption{display:flex;justify-content:space-between;gap:1rem;padding:.48rem .72rem;color:var(--muted);background:var(--bar);border-bottom:1px solid var(--line);font:500 clamp(.52rem,.7vw,.72rem)/1.2 ui-monospace,Consolas,monospace}.code{margin:0;padding:.45rem 0;color:var(--ink);white-space:pre;overflow:hidden;font:400 clamp(.56rem,.77vw,.8rem)/1.42 "Cascadia Mono",Consolas,monospace;tab-size:4}.code-line{display:grid;grid-template-columns:3.2rem minmax(0,1fr);min-height:1.42em;padding:0 .45rem}.line-no{padding-right:.75rem;color:var(--quiet);text-align:right;user-select:none}.line-src{min-width:0}.code-line.is-focus{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}.tok-keyword{color:var(--purple);font-weight:600}.tok-function{color:var(--blue)}.tok-type{color:var(--teal)}.tok-comment{color:#a3a3a3}.tok-string{color:var(--green)}.tok-literal,.tok-number{color:var(--orange)}.explain-pane{display:flex;flex-direction:column;gap:.65rem;min-width:0;overflow:hidden}.explain-pane>div{padding:.72rem .82rem;border-left:3px solid var(--line);background:var(--panel)}.explain-pane>div:first-child{border-color:var(--accent)}.explain-pane h3{font-size:clamp(.7rem,.9vw,.92rem)}.explain-pane p,.explain-pane li{margin-bottom:0;font-size:clamp(.56rem,.74vw,.76rem);line-height:1.42}.compact-list{display:grid;gap:.18rem;margin:0;padding-left:1rem}.compact-list li::marker{color:var(--accent)}.mono-wrap{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.number-list{counter-reset:item;list-style:none;padding:0}.number-list li{position:relative;padding:.8rem 1rem .8rem 3.2rem;border-bottom:1px solid var(--line)}.number-list li::before{counter-increment:item;content:counter(item);position:absolute;left:.8rem;color:var(--accent);font:700 1.35rem/1 ui-monospace,monospace}.hero-sentence{max-width:90%;font-size:clamp(1.15rem,2.1vw,2.25rem)!important;line-height:1.55!important}.summary-counts{display:flex;gap:3rem;margin-top:2rem}.summary-counts div{display:flex;flex-direction:column}.summary-counts strong{color:var(--accent);font:700 clamp(2rem,4vw,4.5rem)/1 ui-monospace,monospace}.summary-counts span{color:var(--muted)}.check-list{display:grid;gap:.65rem;margin:0;padding-left:1.5rem}.check-list li{padding:.5rem .75rem;border-bottom:1px solid var(--line)}.check-list li::marker{color:var(--accent);font-weight:700}.source-list{columns:2;column-gap:2rem}.source-list p{break-inside:avoid;padding-bottom:.65rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.nav{position:fixed;z-index:20;left:.6rem;top:50%;display:flex;flex-direction:column;gap:.4rem;transform:translateY(-50%)}.nav button{width:2.2rem;height:2.2rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.35rem;cursor:pointer}.nav button:hover,.nav button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}.progress{position:fixed;z-index:21;left:0;top:0;height:3px;width:0;background:var(--accent)}
+@media(max-width:900px){:root{--slide-w:100%}html{scroll-snap-type:none}.deck{padding:0}.slide{aspect-ratio:auto;min-height:100vh;margin:0;padding:4.5rem 1.2rem 3.4rem;overflow:visible}.slide-head{height:auto;align-items:flex-start;flex-direction:column;gap:.25rem}.slide-body{height:auto;min-height:75vh}.split,.code-layout,.flow-detail-grid{grid-template-columns:1fr}.code-layout{gap:1rem}.code-pane{height:auto}.code{overflow-x:auto}.explain-pane{overflow:visible}.flow-overview,.scenario-steps{grid-template-columns:1fr}.file-intro dl{grid-template-columns:1fr}.source-list{columns:1}.nav{left:auto;right:.5rem;top:.5rem;transform:none;flex-direction:row}.cover-copy{max-width:100%}.cover-mark{opacity:.3}.cover-meta{position:static;flex-direction:column;gap:.4rem;margin-top:2rem}.flow-detail-grid .failure{grid-column:auto}}
+</style></head><body><div class="progress" aria-hidden="true"></div><nav class="nav" aria-label="スライド操作"><button type="button" data-home aria-label="先頭">⌂</button><button type="button" data-prev aria-label="前へ">↑</button><button type="button" data-next aria-label="次へ">↓</button></nav><main class="deck"><section class="slide cover" data-title="Inspector常設化と明示的な開閉">
+    <div class="cover-mark">J</div>
+    <div class="cover-copy"><p class="eyebrow">THREE HERO / FEATURE DEEP DIVE</p><h1>Inspector常設化と明示的な開閉</h1><p>選択状態とパネルの開閉状態を分離して、空状態も説明できるようにする</p></div>
+    <div class="cover-meta"><span>be793f9</span><span>初見向け全面改訂版</span><span>Graphite code theme</span></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">001 / 046</span></footer>
+  </section>
+<section class="slide slide-statement" data-title="このデッキで理解できること">
+    <header class="slide-head"><span class="kicker">J / 導入</span><h2>このデッキで理解できること</h2></header>
+    <div class="slide-body"><p class="lead">SelectionInspectorVisibilityBinderの設計変更を、選択の有無による自動表示からユーザー主導の開閉へ切り替えた機能として説明する。Inspector本体を常設し、未選択時はInspectorPanelBinderが空状態を表示できるようにする。</p><ul class="bullet-list"><li>変更前に何が不足していたか</li><li>どのファイルが、どの種類の関係で連携するか</li><li>利用者操作から状態変更・通知・終了までの順序</li><li>実コードの各範囲が前後の処理へどう接続するか</li><li>失敗時にどこで止まり、何を変更しないか</li></ul></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">002 / 046</span></footer>
+  </section>
+<section class="slide slide-split" data-title="変更前に起きていた問題">
+    <header class="slide-head"><span class="kicker">J / 変更前</span><h2>変更前に起きていた問題</h2></header>
+    <div class="slide-body"><div class="split"><div><h3>構造上の問題</h3><ul class="bullet-list"><li>選択が無いとInspector自体を隠していたため、未選択時に何を操作できるかを画面で説明できなかった。</li><li>選択変更と開閉状態を同じ条件で扱い、別Placementを選ぶとユーザーが折り畳んだInspectorが勝手に展開されていた。</li><li>折り畳み開始時に再展開ハンドルが先に表示され、Inspector本体と重なる瞬間があった。</li></ul></div><div class="callout reject"><strong>読み解く基準</strong><p>単なるコード追加ではなく、入力・データ・表示の不一致をどこで解消したかを見る。</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">003 / 046</span></footer>
+  </section>
+<section class="slide slide-split" data-title="変更後に成立した状態">
+    <header class="slide-head"><span class="kicker">J / 変更後</span><h2>変更後に成立した状態</h2></header>
+    <div class="slide-body"><div class="split"><div><h3>新しい責務分担</h3><ul class="bullet-list"><li>InspectorRootは未選択時も有効化し、内容の空状態表示とパネルの表示位置を別責務に分離する。</li><li>選択変更・削除・Undo/RedoではisCollapsedを変更せず、ユーザーの開閉意図を維持する。</li><li>折り畳みアニメーションが完了した後だけ再展開ハンドルを表示し、重なりを防ぐ。</li><li>RectTransformが無い場合は表示切替へフォールバックし、操作不能にならないようにする。</li></ul></div><div class="callout allow"><strong>完了条件</strong><p>同じ操作に対して、UI表示・編集データ・保存検証が同じ結論へ到達する。</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">004 / 046</span></footer>
+  </section>
+<section class="slide slide-table" data-title="用語を先に揃える">
+    <header class="slide-head"><span class="kicker">J / 用語</span><h2>用語を先に揃える</h2></header>
+    <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>用語</th><th>このデッキでの意味</th></tr></thead><tbody><tr><td>InspectorRoot</td><td>未選択時の案内も含めて常設する右側パネルの最上位GameObject。</td></tr><tr><td>isCollapsed</td><td>選択とは独立した画面ローカルの開閉状態。EditSessionやUndoには保存しない。</td></tr><tr><td>空状態</td><td>選択対象が無いときにInspectorPanelBinderが表示する案内領域。</td></tr><tr><td>再展開ハンドル</td><td>Inspectorを画面内へ戻すための、パネル外側に残るボタン。</td></tr></tbody></table></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">005 / 046</span></footer>
+  </section>
+<section class="slide slide-table" data-title="ファイル・クラス間の関係">
+    <header class="slide-head"><span class="kicker">J / 全体構造</span><h2>ファイル・クラス間の関係</h2></header>
+    <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>対象</th><th>関係</th><th>相手</th><th>意味</th></tr></thead><tbody><tr><td>SelectionInspectorVisibilityBinder</td><td>表示位置を保持</td><td>InspectorRoot RectTransform</td><td>右端へのスライド対象を管理する。</td></tr><tr><td>SelectionInspectorVisibilityBinder</td><td>状態参照</td><td>StageEditorController.Selection</td><td>選択の変化を把握するが、開閉状態は自動変更しない。</td></tr><tr><td>InspectorPanelBinder</td><td>内容更新</td><td>InspectorRoot</td><td>選択あり／なしに応じた内容を描画する。</td></tr><tr><td>collapseButton</td><td>クリックイベント</td><td>SetCollapsed(true)</td><td>選択の有無に関係なくパネルを折り畳む。</td></tr><tr><td>expandHandleButton</td><td>クリックイベント</td><td>SetCollapsed(false)</td><td>空状態でもパネルを再表示する。</td></tr></tbody></table></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">006 / 046</span></footer>
+  </section>
+<section class="slide slide-flow" data-title="操作から完了までの全体フロー">
+    <header class="slide-head"><span class="kicker">J / 処理フロー</span><h2>操作から完了までの全体フロー</h2></header>
+    <div class="slide-body"><div class="flow-overview"><div class="flow-node"><span>1</span><strong>Controller</strong><p>変更通知を発火する</p></div><div class="flow-node"><span>2</span><strong>SelectionInspectorVisibilityBinder</strong><p>OnRefreshを実行する</p></div><div class="flow-node"><span>3</span><strong>利用者</strong><p>折り畳みボタンを押す</p></div><div class="flow-node"><span>4</span><strong>利用者</strong><p>再展開ハンドルを押す</p></div><div class="flow-node"><span>5</span><strong>InspectorPanelBinder</strong><p>内容を描画する</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">007 / 046</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="1. Controller — 変更通知を発火する">
+    <header class="slide-head"><span class="kicker">J / 処理フロー</span><h2>1. Controller — 変更通知を発火する</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>選択変更、削除、Undo/Redoの結果をBinderへ通知する。</p></div><div><h3>状態変更・出力</h3><p>Inspector本体を有効にし、内容更新と表示位置同期を行う。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>変更通知だけではisCollapsedを反転させない。</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">008 / 046</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="2. SelectionInspectorVisibilityBinder — OnRefreshを実行する">
+    <header class="slide-head"><span class="kicker">J / 処理フロー</span><h2>2. SelectionInspectorVisibilityBinder — OnRefreshを実行する</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>InspectorRootの有効状態と現在のCoroutineを確認する。</p></div><div><h3>状態変更・出力</h3><p>常設パネルと空状態表示の前提を整える。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>InspectorRootが未設定なら表示操作をスキップする。</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">009 / 046</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="3. 利用者 — 折り畳みボタンを押す">
+    <header class="slide-head"><span class="kicker">J / 処理フロー</span><h2>3. 利用者 — 折り畳みボタンを押す</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>選択状態を変更せずisCollapsed=trueにする。</p></div><div><h3>状態変更・出力</h3><p>パネルを画面外へ移動し、完了時にハンドルを表示する。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>移動開始前にハンドルを隠して重なりを防ぐ。</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">010 / 046</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="4. 利用者 — 再展開ハンドルを押す">
+    <header class="slide-head"><span class="kicker">J / 処理フロー</span><h2>4. 利用者 — 再展開ハンドルを押す</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>isCollapsed=falseにする。</p></div><div><h3>状態変更・出力</h3><p>選択が無くてもInspectorを画面内へ戻す。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>RectTransform不備時は即時表示へフォールバックする。</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">011 / 046</span></footer>
+  </section>
+<section class="slide slide-flow-detail" data-title="5. InspectorPanelBinder — 内容を描画する">
+    <header class="slide-head"><span class="kicker">J / 処理フロー</span><h2>5. InspectorPanelBinder — 内容を描画する</h2></header>
+    <div class="slide-body"><div class="flow-detail-grid"><div><h3>入力・前提</h3><p>現在のSelectionを読み取る。</p></div><div><h3>状態変更・出力</h3><p>Placement詳細または未選択案内を表示する。</p></div><div class="failure"><h3>失敗時・例外時</h3><p>パネルの開閉状態をデータ編集や履歴へ混ぜない。</p></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">012 / 046</span></footer>
+  </section>
+<section class="slide slide-table" data-title="関連ファイルの責務">
+    <header class="slide-head"><span class="kicker">J / ファイル一覧</span><h2>関連ファイルの責務</h2></header>
+    <div class="slide-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>ファイル</th><th>基準</th><th>責務</th></tr></thead><tbody><tr><td>SelectionInspectorVisibilityBinder.cs</td><td>be793f9</td><td>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</td></tr><tr><td>InspectorPanelBinder.cs</td><td>be793f9</td><td>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</td></tr></tbody></table></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">013 / 046</span></footer>
+  </section>
+<section class="slide slide-scenario" data-title="具体例 1 — 未選択のままInspectorを確認する">
+    <header class="slide-head"><span class="kicker">J / 具体例</span><h2>具体例 1 — 未選択のままInspectorを確認する</h2></header>
+    <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>何も選択せず画面を開く</p></li><li><span>2</span><p>InspectorRootは表示されたままになる</p></li><li><span>3</span><p>InspectorPanelBinderが空状態の案内を表示する</p></li><li><span>4</span><p>利用者が次に選ぶべき操作を理解できる</p></li></ol></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">014 / 046</span></footer>
+  </section>
+<section class="slide slide-scenario" data-title="具体例 2 — 折り畳み中にUndoする">
+    <header class="slide-head"><span class="kicker">J / 具体例</span><h2>具体例 2 — 折り畳み中にUndoする</h2></header>
+    <div class="slide-body"><ol class="scenario-steps"><li><span>1</span><p>Inspectorを折り畳む</p></li><li><span>2</span><p>配置をUndoして選択状態が変わる</p></li><li><span>3</span><p>isCollapsedは維持される</p></li><li><span>4</span><p>再展開ハンドルから必要なときだけ戻す</p></li></ol></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">015 / 046</span></footer>
+  </section>
+<section class="slide slide-pitfalls" data-title="実装を読むときの注意点">
+    <header class="slide-head"><span class="kicker">J / 注意点</span><h2>実装を読むときの注意点</h2></header>
+    <div class="slide-body"><ul class="number-list"><li>Selection.HasCellをInspectorの表示条件に戻さない。選択の有無は内容、isCollapsedはレイアウトの責務である。</li><li>同じ対象のパラメータ変更で自動展開しない。ユーザーが選んだ開閉状態を維持する。</li><li>InspectorRootの子に再展開ハンドルを置くと、折り畳み時に操作手段を失う。</li><li>アニメーション中のController通知で位置をスナップしない。現在位置から完了まで補間を継続する。</li></ul></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">016 / 046</span></footer>
+  </section>
+<section class="slide slide-file" data-title="SelectionInspectorVisibilityBinder.cs">
+    <header class="slide-head"><span class="kicker">J / be793f9</span><h2>SelectionInspectorVisibilityBinder.cs</h2></header>
+    <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</p><p class="lead">Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>15 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">017 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L2–13">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L2–13</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">2</span><span class="line-src"><span class="tok-comment">// ================================================================</span></span></span>
+<span class="code-line"><span class="line-no">3</span><span class="line-src"><span class="tok-comment">// Stage  : Ichimura / 3Dステージエディタ選択Inspector表示</span></span></span>
+<span class="code-line"><span class="line-no">4</span><span class="line-src"><span class="tok-comment">// ================================================================</span></span></span>
+<span class="code-line"><span class="line-no">5</span><span class="line-src"><span class="tok-comment">//</span></span></span>
+<span class="code-line is-focus"><span class="line-no">6</span><span class="line-src"><span class="tok-comment">// 右Inspectorを常設し、ユーザーが明示的に折り畳んだ場合だけ画面外へ移動する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">7</span><span class="line-src"><span class="tok-comment">// 選択の有無とInspectorの開閉を独立させることで、未選択時やUndo/Redo時にも</span></span></span>
+<span class="code-line is-focus"><span class="line-no">8</span><span class="line-src"><span class="tok-comment">// パネル自体は消さず、InspectorPanelBinderが空状態の案内を表示できるようにする。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">9</span><span class="line-src"><span class="tok-comment">// 折り畳みは画面ローカル状態であり、Controllerの選択やUndo履歴には含めない。</span></span></span>
+<span class="code-line"><span class="line-no">10</span><span class="line-src"><span class="tok-comment">//</span></span></span>
+<span class="code-line"><span class="line-no">11</span><span class="line-src"><span class="tok-comment">// Inspector内部のPlacement一覧・パラメータ・リンク生成は</span></span></span>
+<span class="code-line"><span class="line-no">12</span><span class="line-src"><span class="tok-comment">// 既存InspectorPanelBinderへ任せ、このクラスは外枠の状態だけを担当する。</span></span></span>
+<span class="code-line"><span class="line-no">13</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>================================================================</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">018 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L21–37 — class SelectionInspectorVisibilityBinder">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L21–37 — class SelectionInspectorVisibilityBinder</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">21</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">22</span><span class="line-src"><span class="tok-keyword">namespace</span> <span class="tok-type">Ichimura</span></span></span>
+<span class="code-line"><span class="line-no">23</span><span class="line-src">{</span></span>
+<span class="code-line is-focus"><span class="line-no">24</span><span class="line-src">    <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">25</span><span class="line-src">    <span class="tok-comment">/// ローカルな折り畳み状態から、右Inspectorと再展開ハンドルの表示位置を制御するBinder。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">26</span><span class="line-src">    <span class="tok-comment">/// 選択状態は表示内容だけに使い、パネル自体の開閉条件にはしない。</span></span></span>
+<span class="code-line"><span class="line-no">27</span><span class="line-src">    <span class="tok-comment">///</span></span></span>
+<span class="code-line"><span class="line-no">28</span><span class="line-src">    <span class="tok-comment">/// ControllerのOnChangedは基底クラスから購読する。</span></span></span>
+<span class="code-line"><span class="line-no">29</span><span class="line-src">    <span class="tok-comment">/// Inspector自身を非表示・画面外移動しても通知を受け続ける必要があるため、</span></span></span>
+<span class="code-line"><span class="line-no">30</span><span class="line-src">    <span class="tok-comment">/// このComponentはInspector外の常時有効なEditorBindingsへ配置する。</span></span></span>
+<span class="code-line"><span class="line-no">31</span><span class="line-src">    <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">32</span><span class="line-src">    [<span class="tok-function">AddComponentMenu</span>(<span class="tok-string">&quot;Ichimura/UI/Selection Inspector Visibility Binder&quot;</span>)]</span></span>
+<span class="code-line is-focus"><span class="line-no">33</span><span class="line-src">    <span class="tok-keyword">public</span> <span class="tok-keyword">sealed</span> <span class="tok-keyword">class</span> <span class="tok-type">SelectionInspectorVisibilityBinder</span> :</span></span>
+<span class="code-line"><span class="line-no">34</span><span class="line-src">        <span class="tok-type">StageEditorControllerBindingBase</span></span></span>
+<span class="code-line"><span class="line-no">35</span><span class="line-src">    {</span></span>
+<span class="code-line is-focus"><span class="line-no">36</span><span class="line-src">        <span class="tok-comment">// 未選択時の案内を含めて常設する右Inspectorの最上位GameObject。</span></span></span>
+<span class="code-line"><span class="line-no">37</span><span class="line-src">        <span class="tok-comment">// RectTransformを右方向へ移動することで、Canvas全体をリサイズせず折り畳む。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">AddComponentMenu</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">019 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L38–43">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L38–43</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">38</span><span class="line-src">        [<span class="tok-function">Header</span>(<span class="tok-string">&quot;Inspector&quot;</span>)]</span></span>
+<span class="code-line is-focus"><span class="line-no">39</span><span class="line-src">        [<span class="tok-function">Tooltip</span>(<span class="tok-string">&quot;未選択時も常設する右Inspector。Binder自身とは別のGameObjectを指定する。&quot;</span>)]</span></span>
+<span class="code-line"><span class="line-no">40</span><span class="line-src">        [<span class="tok-type">SerializeField</span>] <span class="tok-keyword">private</span> <span class="tok-type">GameObject</span> inspectorRoot;</span></span>
+<span class="code-line"><span class="line-no">41</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">42</span><span class="line-src">        <span class="tok-comment">// Inspector内に配置する折り畳みボタン。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">43</span><span class="line-src">        <span class="tok-comment">// 旧シーン参照を維持できるよう、以前のcloseButtonというフィールド名も受け入れる。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Inspector内に配置する折り畳みボタン。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Header → Tooltip</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">020 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L68–82">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L68–82</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">68</span><span class="line-src">        <span class="tok-comment">// Inspector幅と右側余白を加えて算出し、パネル本体が画面内へ残らないようにする。</span></span></span>
+<span class="code-line"><span class="line-no">69</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-type">Vector2</span> collapsedAnchoredPosition;</span></span>
+<span class="code-line"><span class="line-no">70</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">71</span><span class="line-src">        <span class="tok-comment">// 現在実行中のスライドCoroutine。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">72</span><span class="line-src">        <span class="tok-comment">// ボタン連打による逆方向移動時は停止して、現在位置から新しい移動を開始する。</span></span></span>
+<span class="code-line"><span class="line-no">73</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-type">Coroutine</span> slideCoroutine;</span></span>
+<span class="code-line"><span class="line-no">74</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">75</span><span class="line-src">        <span class="tok-comment">// 選択の有無とは独立して、Inspectorを意図的に折り畳んでいるか。</span></span></span>
+<span class="code-line"><span class="line-no">76</span><span class="line-src">        <span class="tok-comment">// EditSessionへ保存しない画面ローカル状態で、シーン再読み込み時には展開へ戻る。</span></span></span>
+<span class="code-line"><span class="line-no">77</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">bool</span> isCollapsed;</span></span>
+<span class="code-line is-focus"><span class="line-no">78</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">79</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">80</span><span class="line-src">        <span class="tok-comment">/// UnityがComponentを初期化するときに呼び出す。</span></span></span>
+<span class="code-line"><span class="line-no">81</span><span class="line-src">        <span class="tok-comment">/// Inspectorの展開位置と画面外位置を計算し、折り畳み・展開ボタンを配線する。</span></span></span>
+<span class="code-line"><span class="line-no">82</span><span class="line-src">        <span class="tok-comment">/// Inspector参照が不足している場合はボタンだけを安全に配線し、</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Inspector幅と右側余白を加えて算出し、パネル本体が画面内へ残らないようにする。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">021 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L182–198 — OnCollapseClicked()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L182–198 — OnCollapseClicked()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">182</span><span class="line-src">                <span class="tok-type">Controller</span>.<span class="tok-function">ClearSelection</span>();</span></span>
+<span class="code-line"><span class="line-no">183</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">184</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">185</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">186</span><span class="line-src">        <span class="tok-comment">/// Inspector内の折り畳みボタンが押されたときに呼ばれる。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">187</span><span class="line-src">        <span class="tok-comment">/// 未選択でもパネルのレイアウト操作は有効とし、選択状態には触れない。</span></span></span>
+<span class="code-line"><span class="line-no">188</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">189</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">OnCollapseClicked</span>()</span></span>
+<span class="code-line"><span class="line-no">190</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">191</span><span class="line-src">            <span class="tok-function">SetCollapsed</span>(<span class="tok-literal">true</span>, <span class="tok-literal">true</span>);</span></span>
+<span class="code-line"><span class="line-no">192</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">193</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">194</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">195</span><span class="line-src">        <span class="tok-comment">/// 右端の再表示ハンドルが押されたときに呼ばれる。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">196</span><span class="line-src">        <span class="tok-comment">/// 選択の有無に関係なくInspectorを元の位置へ戻し、</span></span></span>
+<span class="code-line"><span class="line-no">197</span><span class="line-src">        <span class="tok-comment">/// 未選択なら空状態案内を表示する。</span></span></span>
+<span class="code-line"><span class="line-no">198</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">ClearSelection → OnCollapseClicked → SetCollapsed</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">022 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L199–215 — OnExpandClicked()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L199–215 — OnExpandClicked()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">199</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">OnExpandClicked</span>()</span></span>
+<span class="code-line"><span class="line-no">200</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">201</span><span class="line-src">            <span class="tok-function">SetCollapsed</span>(<span class="tok-literal">false</span>, <span class="tok-literal">true</span>);</span></span>
+<span class="code-line"><span class="line-no">202</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">203</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">204</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">205</span><span class="line-src">        <span class="tok-comment">/// ControllerのOnChanged後も、ユーザーが選んだ開閉状態だけを維持する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">206</span><span class="line-src">        <span class="tok-comment">/// 選択変更、削除、Undo/RedoではisCollapsedを変更しない。</span></span></span>
+<span class="code-line"><span class="line-no">207</span><span class="line-src">        <span class="tok-comment">/// InspectorRootは常に有効にし、未選択時の内容はInspectorPanelBinderへ任せる。</span></span></span>
+<span class="code-line"><span class="line-no">208</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">209</span><span class="line-src">        <span class="tok-keyword">protected</span> <span class="tok-keyword">override</span> <span class="tok-keyword">void</span> <span class="tok-function">OnRefresh</span>()</span></span>
+<span class="code-line"><span class="line-no">210</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">211</span><span class="line-src">            <span class="tok-comment">// Scene初期値が非表示でも、最初のRefreshで常設Inspectorとして有効化する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">212</span><span class="line-src">            <span class="tok-keyword">if</span> (inspectorRoot != <span class="tok-literal">null</span> &amp;&amp;</span></span>
+<span class="code-line"><span class="line-no">213</span><span class="line-src">                !inspectorRoot.activeSelf)</span></span>
+<span class="code-line"><span class="line-no">214</span><span class="line-src">            {</span></span>
+<span class="code-line is-focus"><span class="line-no">215</span><span class="line-src">                inspectorRoot.<span class="tok-function">SetActive</span>(<span class="tok-literal">true</span>);</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>状態変更をView、Unityオブジェクト、または購読側へ反映する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">OnExpandClicked → SetCollapsed → OnRefresh → SetActive</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>inspectorRoot.SetActive(true);</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">023 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L216–228">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L216–228</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">216</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">217</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">218</span><span class="line-src">            <span class="tok-comment">// 開閉アニメーション中は現在位置を維持し、選択変更で補間を中断しない。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">219</span><span class="line-src">            <span class="tok-keyword">if</span> (slideCoroutine != <span class="tok-literal">null</span>)</span></span>
+<span class="code-line is-focus"><span class="line-no">220</span><span class="line-src">                <span class="tok-keyword">return</span>;</span></span>
+<span class="code-line"><span class="line-no">221</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">222</span><span class="line-src">            <span class="tok-comment">// 通常の変更通知では現在状態の正確な終端位置へ揃える。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">223</span><span class="line-src">            <span class="tok-function">SnapToCurrentState</span>();</span></span>
+<span class="code-line"><span class="line-no">224</span><span class="line-src">            <span class="tok-function">SetExpandHandleVisible</span>(isCollapsed);</span></span>
+<span class="code-line"><span class="line-no">225</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">226</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">227</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">228</span><span class="line-src">        <span class="tok-comment">/// 折り畳み状態を更新し、Inspectorを目的位置へ移動する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>開閉アニメーション中は現在位置を維持し、選択変更で補間を中断しない。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SnapToCurrentState → SetExpandHandleVisible</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return;</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">024 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L236–252">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L236–252</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">236</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">237</span><span class="line-src">            <span class="tok-keyword">if</span> (inspectorRoot != <span class="tok-literal">null</span> &amp;&amp; !inspectorRoot.activeSelf)</span></span>
+<span class="code-line"><span class="line-no">238</span><span class="line-src">                inspectorRoot.<span class="tok-function">SetActive</span>(<span class="tok-literal">true</span>);</span></span>
+<span class="code-line"><span class="line-no">239</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">240</span><span class="line-src">            <span class="tok-comment">// 折り畳み中にハンドルが先に現れると、パネルと重なって見える。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">241</span><span class="line-src">            <span class="tok-comment">// 展開・折り畳みのどちらでも移動開始時はいったん隠し、</span></span></span>
+<span class="code-line is-focus"><span class="line-no">242</span><span class="line-src">            <span class="tok-comment">// 折り畳み完了時だけSlideInspectorから表示する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">243</span><span class="line-src">            <span class="tok-function">SetExpandHandleVisible</span>(<span class="tok-literal">false</span>);</span></span>
+<span class="code-line"><span class="line-no">244</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">245</span><span class="line-src">            <span class="tok-keyword">if</span> (inspectorRect == <span class="tok-literal">null</span>)</span></span>
+<span class="code-line"><span class="line-no">246</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">247</span><span class="line-src">                <span class="tok-comment">// RectTransformでない不正な配線でも操作不能にならないよう、</span></span></span>
+<span class="code-line"><span class="line-no">248</span><span class="line-src">                <span class="tok-comment">// 折り畳み時だけInspector本体を非表示にする簡易動作へフォールバックする。</span></span></span>
+<span class="code-line"><span class="line-no">249</span><span class="line-src">                <span class="tok-keyword">if</span> (inspectorRoot != <span class="tok-literal">null</span>)</span></span>
+<span class="code-line"><span class="line-no">250</span><span class="line-src">                    inspectorRoot.<span class="tok-function">SetActive</span>(!collapsed);</span></span>
+<span class="code-line"><span class="line-no">251</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">252</span><span class="line-src">                <span class="tok-comment">// RectTransform不備時はアニメーションできないため、</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>折り畳み中にハンドルが先に現れると、パネルと重なって見える。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>状態変更をView、Unityオブジェクト、または購読側へ反映する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetActive → SetExpandHandleVisible</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>inspectorRoot.SetActive(true);</li><li>inspectorRoot.SetActive(!collapsed);</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">025 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L253–258">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L253–258</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">253</span><span class="line-src">                <span class="tok-comment">// 非表示切り替え完了と同時に再表示手段を提供する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">254</span><span class="line-src">                <span class="tok-function">SetExpandHandleVisible</span>(collapsed);</span></span>
+<span class="code-line is-focus"><span class="line-no">255</span><span class="line-src">                <span class="tok-keyword">return</span>;</span></span>
+<span class="code-line"><span class="line-no">256</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">257</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">258</span><span class="line-src">            <span class="tok-type">Vector2</span> targetPosition = collapsed</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>非表示切り替え完了と同時に再表示手段を提供する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetExpandHandleVisible</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return;</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">026 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L262–278">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L262–278</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">262</span><span class="line-src">            <span class="tok-keyword">if</span> (!animate || slideDuration &lt;= <span class="tok-number">0f</span>)</span></span>
+<span class="code-line"><span class="line-no">263</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">264</span><span class="line-src">                <span class="tok-function">StopSlide</span>();</span></span>
+<span class="code-line"><span class="line-no">265</span><span class="line-src">                inspectorRect.anchoredPosition = targetPosition;</span></span>
+<span class="code-line is-focus"><span class="line-no">266</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">267</span><span class="line-src">                <span class="tok-comment">// 即時切り替えでは、この時点が移動完了になる。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">268</span><span class="line-src">                <span class="tok-function">SetExpandHandleVisible</span>(collapsed);</span></span>
+<span class="code-line"><span class="line-no">269</span><span class="line-src">                <span class="tok-keyword">return</span>;</span></span>
+<span class="code-line"><span class="line-no">270</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">271</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">272</span><span class="line-src">            <span class="tok-function">StartSlide</span>(</span></span>
+<span class="code-line is-focus"><span class="line-no">273</span><span class="line-src">                targetPosition,</span></span>
+<span class="code-line"><span class="line-no">274</span><span class="line-src">                showExpandHandleWhenComplete: collapsed);</span></span>
+<span class="code-line"><span class="line-no">275</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">276</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">277</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">278</span><span class="line-src">        <span class="tok-comment">/// 現在のInspector位置から指定位置へのCoroutineを開始する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>即時切り替えでは、この時点が移動完了になる。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">StopSlide → SetExpandHandleVisible → StartSlide</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>inspectorRect.anchoredPosition = targetPosition;</li><li>return;</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">027 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L279–295 — StartSlide()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L279–295 — StartSlide()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">279</span><span class="line-src">        <span class="tok-comment">/// 既存アニメーションがあれば現在位置を維持したまま新しい方向へ切り替える。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">280</span><span class="line-src">        <span class="tok-comment">/// 折り畳み時だけ、移動完了後に再表示ハンドルを出す。</span></span></span>
+<span class="code-line"><span class="line-no">281</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">282</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;targetPosition&quot;&gt;今回の移動先となるanchoredPosition。&lt;/param&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">283</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;showExpandHandleWhenComplete&quot;&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">284</span><span class="line-src">        <span class="tok-comment">/// 移動完了後に再表示ハンドルを有効化する場合はtrue。</span></span></span>
+<span class="code-line"><span class="line-no">285</span><span class="line-src">        <span class="tok-comment">/// &lt;/param&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">286</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">StartSlide</span>(</span></span>
+<span class="code-line"><span class="line-no">287</span><span class="line-src">            <span class="tok-type">Vector2</span> targetPosition,</span></span>
+<span class="code-line"><span class="line-no">288</span><span class="line-src">            <span class="tok-keyword">bool</span> showExpandHandleWhenComplete)</span></span>
+<span class="code-line"><span class="line-no">289</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">290</span><span class="line-src">            <span class="tok-function">StopSlide</span>();</span></span>
+<span class="code-line"><span class="line-no">291</span><span class="line-src">            slideCoroutine = <span class="tok-function">StartCoroutine</span>(</span></span>
+<span class="code-line"><span class="line-no">292</span><span class="line-src">                <span class="tok-function">SlideInspector</span>(</span></span>
+<span class="code-line"><span class="line-no">293</span><span class="line-src">                    inspectorRect.anchoredPosition,</span></span>
+<span class="code-line"><span class="line-no">294</span><span class="line-src">                    targetPosition,</span></span>
+<span class="code-line"><span class="line-no">295</span><span class="line-src">                    showExpandHandleWhenComplete));</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>既存アニメーションがあれば現在位置を維持したまま新しい方向へ切り替える。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">StartSlide → StopSlide → StartCoroutine → SlideInspector</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>slideCoroutine = StartCoroutine(</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">028 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L296–312 — SlideInspector()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L296–312 — SlideInspector()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">296</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">297</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">298</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">299</span><span class="line-src">        <span class="tok-comment">/// InspectorのanchoredPositionをunscaledDeltaTimeで補間する。</span></span></span>
+<span class="code-line"><span class="line-no">300</span><span class="line-src">        <span class="tok-comment">/// Time.timeScaleが0の画面でもUI操作が停止しない。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">301</span><span class="line-src">        <span class="tok-comment">/// 再表示ハンドルは補間完了後にだけ切り替える。</span></span></span>
+<span class="code-line"><span class="line-no">302</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">303</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;startPosition&quot;&gt;移動開始時点のanchoredPosition。&lt;/param&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">304</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;targetPosition&quot;&gt;移動完了時のanchoredPosition。&lt;/param&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">305</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;showExpandHandleWhenComplete&quot;&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">306</span><span class="line-src">        <span class="tok-comment">/// 移動完了後に再表示ハンドルを有効化する場合はtrue。</span></span></span>
+<span class="code-line"><span class="line-no">307</span><span class="line-src">        <span class="tok-comment">/// &lt;/param&gt;</span></span></span>
+<span class="code-line"><span class="line-no">308</span><span class="line-src">        <span class="tok-comment">/// &lt;returns&gt;フレームごとにUI位置を補間するCoroutine。&lt;/returns&gt;</span></span></span>
+<span class="code-line"><span class="line-no">309</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-type">IEnumerator</span> <span class="tok-function">SlideInspector</span>(</span></span>
+<span class="code-line"><span class="line-no">310</span><span class="line-src">            <span class="tok-type">Vector2</span> startPosition,</span></span>
+<span class="code-line"><span class="line-no">311</span><span class="line-src">            <span class="tok-type">Vector2</span> targetPosition,</span></span>
+<span class="code-line"><span class="line-no">312</span><span class="line-src">            <span class="tok-keyword">bool</span> showExpandHandleWhenComplete)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SlideInspector</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">029 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L313–316">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L313–316</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">313</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">314</span><span class="line-src">            <span class="tok-keyword">float</span> elapsed = <span class="tok-number">0f</span>;</span></span>
+<span class="code-line"><span class="line-no">315</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">316</span><span class="line-src">            <span class="tok-keyword">while</span> (elapsed &lt; slideDuration)</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>対象コレクションまたは入力状態を順に走査する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">030 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L328–340">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L328–340</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">328</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">329</span><span class="line-src">            <span class="tok-comment">// 浮動小数の補間誤差を残さず、最終位置を正確に揃える。</span></span></span>
+<span class="code-line"><span class="line-no">330</span><span class="line-src">            inspectorRect.anchoredPosition = targetPosition;</span></span>
+<span class="code-line"><span class="line-no">331</span><span class="line-src">            slideCoroutine = <span class="tok-literal">null</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">332</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">333</span><span class="line-src">            <span class="tok-comment">// パネル本体が完全に画面外へ移動した後でだけハンドルを表示する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">334</span><span class="line-src">            <span class="tok-comment">// 展開完了時はfalseなので、ハンドルは引き続き非表示になる。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">335</span><span class="line-src">            <span class="tok-function">SetExpandHandleVisible</span>(</span></span>
+<span class="code-line is-focus"><span class="line-no">336</span><span class="line-src">                showExpandHandleWhenComplete);</span></span>
+<span class="code-line"><span class="line-no">337</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">338</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">339</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">340</span><span class="line-src">        <span class="tok-comment">/// 進行中のスライドCoroutineだけを停止する。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>浮動小数の補間誤差を残さず、最終位置を正確に揃える。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetExpandHandleVisible</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>inspectorRect.anchoredPosition = targetPosition;</li><li>slideCoroutine = null;</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">031 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="SelectionInspectorVisibilityBinder.cs L361–369">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>SelectionInspectorVisibilityBinder.cs L361–369</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">361</span><span class="line-src">            inspectorRect.anchoredPosition = isCollapsed</span></span>
+<span class="code-line"><span class="line-no">362</span><span class="line-src">                ? collapsedAnchoredPosition</span></span>
+<span class="code-line"><span class="line-no">363</span><span class="line-src">                : expandedAnchoredPosition;</span></span>
+<span class="code-line"><span class="line-no">364</span><span class="line-src">        }</span></span>
+<span class="code-line is-focus"><span class="line-no">365</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">366</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">367</span><span class="line-src">        <span class="tok-comment">/// 右端の再展開ハンドルをnull安全に表示または非表示にする。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">368</span><span class="line-src">        <span class="tok-comment">/// 同じ状態へのSetActive呼び出しは避ける。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">369</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>inspectorRect.anchoredPosition = isCollapsed</li></ul></div><div><h3>前後との関係</h3><p>Inspectorの常設表示、開閉状態、RectTransform移動、再展開ハンドルを管理する。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">032 / 046</span></footer>
+  </section>
+<section class="slide slide-file" data-title="InspectorPanelBinder.cs">
+    <header class="slide-head"><span class="kicker">J / be793f9</span><h2>InspectorPanelBinder.cs</h2></header>
+    <div class="slide-body"><div class="file-intro"><p class="path">Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</p><p class="lead">選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p><dl><div><dt>基準コミット</dt><dd>be793f9</dd></div><div><dt>変更範囲</dt><dd>10 コードページ</dd></div><div><dt>読み方</dt><dd>黄色背景は、そのページの解説対象行</dd></div></dl></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">033 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L368–384 — RebuildParameterRows()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L368–384 — RebuildParameterRows()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">368</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">RebuildParameterRows</span>()</span></span>
+<span class="code-line"><span class="line-no">369</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">370</span><span class="line-src">            <span class="tok-type">PlacementData</span> placement = <span class="tok-type">Controller</span>.<span class="tok-type">SelectedPlacement</span>;</span></span>
+<span class="code-line"><span class="line-no">371</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">372</span><span class="line-src">            <span class="tok-comment">// Placement未選択時もInspector自体は常設し、</span></span></span>
+<span class="code-line is-focus"><span class="line-no">373</span><span class="line-src">            <span class="tok-comment">// 現在のセル内容に応じて次の操作を案内する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">374</span><span class="line-src">            <span class="tok-keyword">if</span> (placement == <span class="tok-literal">null</span>)</span></span>
+<span class="code-line"><span class="line-no">375</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">376</span><span class="line-src">                <span class="tok-function">ClearParameterRows</span>();</span></span>
+<span class="code-line"><span class="line-no">377</span><span class="line-src">                <span class="tok-function">SetParameterAreaActive</span>(</span></span>
+<span class="code-line"><span class="line-no">378</span><span class="line-src">                    <span class="tok-literal">false</span>,</span></span>
+<span class="code-line"><span class="line-no">379</span><span class="line-src">                    <span class="tok-function">BuildNoPlacementMessage</span>());</span></span>
+<span class="code-line is-focus"><span class="line-no">380</span><span class="line-src">                <span class="tok-keyword">return</span>;</span></span>
+<span class="code-line"><span class="line-no">381</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">382</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">383</span><span class="line-src">            <span class="tok-comment">// 選択対象のprefabが分からなければ属性を走査できないため、</span></span></span>
+<span class="code-line"><span class="line-no">384</span><span class="line-src">            <span class="tok-comment">// 行の代わりに読込失敗を明示し、空欄に見せない。</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>Placement未選択時もInspector自体は常設し、</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">RebuildParameterRows → ClearParameterRows → SetParameterAreaActive → BuildNoPlacementMessage</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return;</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">034 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L385–397">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L385–397</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">385</span><span class="line-src">            <span class="tok-keyword">if</span> (<span class="tok-type">Controller</span>.<span class="tok-type">Catalog</span> == <span class="tok-literal">null</span> ||</span></span>
+<span class="code-line is-focus"><span class="line-no">386</span><span class="line-src">                !<span class="tok-type">Controller</span>.<span class="tok-type">Catalog</span>.<span class="tok-function">TryGetPrefab</span>(</span></span>
+<span class="code-line is-focus"><span class="line-no">387</span><span class="line-src">                    placement.prefabId,</span></span>
+<span class="code-line is-focus"><span class="line-no">388</span><span class="line-src">                    <span class="tok-keyword">out</span> <span class="tok-type">GameObject</span> prefab))</span></span>
+<span class="code-line is-focus"><span class="line-no">389</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">390</span><span class="line-src">                <span class="tok-function">ClearParameterRows</span>();</span></span>
+<span class="code-line"><span class="line-no">391</span><span class="line-src">                <span class="tok-function">SetParameterAreaActive</span>(</span></span>
+<span class="code-line"><span class="line-no">392</span><span class="line-src">                    <span class="tok-literal">false</span>,</span></span>
+<span class="code-line"><span class="line-no">393</span><span class="line-src">                    <span class="tok-string">&quot;この配置物の編集情報を読み込めません&quot;</span>);</span></span>
+<span class="code-line"><span class="line-no">394</span><span class="line-src">                <span class="tok-keyword">return</span>;</span></span>
+<span class="code-line"><span class="line-no">395</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">396</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">397</span><span class="line-src">            <span class="tok-comment">// 同じ placement を選択したままなら、行は作り直さず値だけ更新する</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>同じ placement を選択したままなら、行は作り直さず値だけ更新する</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>取得失敗を通常の分岐として受け取り、後続処理へ不正値を渡さない。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">TryGetPrefab → ClearParameterRows → SetParameterAreaActive</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return;</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">035 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L412–422">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L412–422</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">412</span><span class="line-src">                    entry.<span class="tok-type">View</span>.<span class="tok-function">Bind</span>(entry.<span class="tok-type">Descriptor</span>, targets, () =&gt;</span></span>
+<span class="code-line"><span class="line-no">413</span><span class="line-src">                        <span class="tok-type">Controller</span>.<span class="tok-function">BeginLinkPick</span>(entry.<span class="tok-type">Descriptor</span>.<span class="tok-type">Key</span>, entry.<span class="tok-type">Descriptor</span>.<span class="tok-type">TargetType</span>, entry.<span class="tok-type">Descriptor</span>.<span class="tok-type">IsMultiple</span>));</span></span>
+<span class="code-line"><span class="line-no">414</span><span class="line-src">                }</span></span>
+<span class="code-line"><span class="line-no">415</span><span class="line-src">                <span class="tok-function">SetParameterAreaActive</span>(</span></span>
+<span class="code-line is-focus"><span class="line-no">416</span><span class="line-src">                    parameterRowEntries.<span class="tok-type">Count</span> &gt; <span class="tok-number">0</span> ||</span></span>
+<span class="code-line is-focus"><span class="line-no">417</span><span class="line-src">                    linkRowEntries.<span class="tok-type">Count</span> &gt; <span class="tok-number">0</span>,</span></span>
+<span class="code-line is-focus"><span class="line-no">418</span><span class="line-src">                    <span class="tok-string">&quot;編集可能な項目はありません&quot;</span>);</span></span>
+<span class="code-line is-focus"><span class="line-no">419</span><span class="line-src">                <span class="tok-keyword">return</span>;</span></span>
+<span class="code-line"><span class="line-no">420</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">421</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">422</span><span class="line-src">            <span class="tok-function">ClearParameterRows</span>();</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">Bind → BeginLinkPick → SetParameterAreaActive → ClearParameterRows</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return;</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">036 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L438–454">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L438–454</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">438</span><span class="line-src">                <span class="tok-function">CreateLinkRow</span>(placement, descriptor);</span></span>
+<span class="code-line"><span class="line-no">439</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">440</span><span class="line-src">            lastBoundPlacement = placement;</span></span>
+<span class="code-line"><span class="line-no">441</span><span class="line-src">            <span class="tok-function">SetParameterAreaActive</span>(</span></span>
+<span class="code-line"><span class="line-no">442</span><span class="line-src">                parameterRowEntries.<span class="tok-type">Count</span> &gt; <span class="tok-number">0</span> ||</span></span>
+<span class="code-line"><span class="line-no">443</span><span class="line-src">                linkRowEntries.<span class="tok-type">Count</span> &gt; <span class="tok-number">0</span>,</span></span>
+<span class="code-line"><span class="line-no">444</span><span class="line-src">                <span class="tok-string">&quot;編集可能な項目はありません&quot;</span>);</span></span>
+<span class="code-line"><span class="line-no">445</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">446</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">447</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">448</span><span class="line-src">        <span class="tok-comment">/// パラメータ領域を常設し、編集行が無い場合は理由に応じた案内文を表示する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">449</span><span class="line-src">        <span class="tok-comment">/// 未選択でもInspector自体を消さない設計に合わせ、空欄ではなく次の操作を伝える。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">450</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">451</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;hasParameters&quot;&gt;</span></span></span>
+<span class="code-line"><span class="line-no">452</span><span class="line-src">        <span class="tok-comment">/// パラメータまたはリンクの編集行が1件以上存在する場合はtrue。</span></span></span>
+<span class="code-line"><span class="line-no">453</span><span class="line-src">        <span class="tok-comment">/// &lt;/param&gt;</span></span></span>
+<span class="code-line"><span class="line-no">454</span><span class="line-src">        <span class="tok-comment">/// &lt;param name=&quot;emptyMessage&quot;&gt;</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>&lt;summary&gt;</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>上から順に入力を整形し、次の処理が利用できる内部状態へ変換する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">CreateLinkRow → SetParameterAreaActive</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>lastBoundPlacement = placement;</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">037 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L455–471 — SetParameterAreaActive()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L455–471 — SetParameterAreaActive()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">455</span><span class="line-src">        <span class="tok-comment">/// 編集行が無い場合に表示する理由または操作案内。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">456</span><span class="line-src">        <span class="tok-comment">/// &lt;/param&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">457</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">void</span> <span class="tok-function">SetParameterAreaActive</span>(</span></span>
+<span class="code-line"><span class="line-no">458</span><span class="line-src">            <span class="tok-keyword">bool</span> hasParameters,</span></span>
+<span class="code-line"><span class="line-no">459</span><span class="line-src">            <span class="tok-keyword">string</span> emptyMessage)</span></span>
+<span class="code-line"><span class="line-no">460</span><span class="line-src">        {</span></span>
+<span class="code-line is-focus"><span class="line-no">461</span><span class="line-src">            <span class="tok-comment">// Inspectorの高さや位置が選択の有無で変動しないよう、領域自体は常に表示する。</span></span></span>
+<span class="code-line"><span class="line-no">462</span><span class="line-src">            <span class="tok-function">SetOptionalRootActive</span>(parameterRoot, <span class="tok-literal">true</span>);</span></span>
+<span class="code-line"><span class="line-no">463</span><span class="line-src">            <span class="tok-function">SetOptionalRootActive</span>(parameterEmptyLabel, !hasParameters);</span></span>
+<span class="code-line"><span class="line-no">464</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">465</span><span class="line-src">            <span class="tok-keyword">if</span> (!hasParameters &amp;&amp;</span></span>
+<span class="code-line"><span class="line-no">466</span><span class="line-src">                parameterEmptyLabel != <span class="tok-literal">null</span> &amp;&amp;</span></span>
+<span class="code-line"><span class="line-no">467</span><span class="line-src">                !<span class="tok-keyword">string</span>.<span class="tok-function">IsNullOrEmpty</span>(emptyMessage))</span></span>
+<span class="code-line"><span class="line-no">468</span><span class="line-src">            {</span></span>
+<span class="code-line"><span class="line-no">469</span><span class="line-src">                <span class="tok-comment">// 現在のSceneでは同じGameObjectにTMP_Textが付いている。</span></span></span>
+<span class="code-line"><span class="line-no">470</span><span class="line-src">                <span class="tok-comment">// 将来子GameObjectへ移動しても動くよう、非表示の子を含めて検索する。</span></span></span>
+<span class="code-line"><span class="line-no">471</span><span class="line-src">                <span class="tok-type">TMP_Text</span> emptyText =</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>編集行が無い場合に表示する理由または操作案内。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetParameterAreaActive → SetOptionalRootActive → IsNullOrEmpty</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>明示的な状態変更はなく、条件確認または値の組み立てが中心。</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">038 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L472–484">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L472–484</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">472</span><span class="line-src">                    parameterEmptyLabel.<span class="tok-type">GetComponentInChildren</span>&lt;<span class="tok-type">TMP_Text</span>&gt;(<span class="tok-literal">true</span>);</span></span>
+<span class="code-line is-focus"><span class="line-no">473</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">474</span><span class="line-src">                <span class="tok-keyword">if</span> (emptyText != <span class="tok-literal">null</span> &amp;&amp;</span></span>
+<span class="code-line is-focus"><span class="line-no">475</span><span class="line-src">                    emptyText.text != emptyMessage)</span></span>
+<span class="code-line is-focus"><span class="line-no">476</span><span class="line-src">                {</span></span>
+<span class="code-line"><span class="line-no">477</span><span class="line-src">                    emptyText.text = emptyMessage;</span></span>
+<span class="code-line"><span class="line-no">478</span><span class="line-src">                }</span></span>
+<span class="code-line"><span class="line-no">479</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">480</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">481</span><span class="line-src">            <span class="tok-comment">// 項目の有無が変わっていない場合は、スクロール位置も変更しない。</span></span></span>
+<span class="code-line"><span class="line-no">482</span><span class="line-src">            <span class="tok-comment">// 同じplacementの値変更などで、ユーザーが手動で移動した位置を維持するため。</span></span></span>
+<span class="code-line"><span class="line-no">483</span><span class="line-src">            <span class="tok-keyword">if</span> (lastParameterAreaHasItems == hasParameters)</span></span>
+<span class="code-line"><span class="line-no">484</span><span class="line-src">                <span class="tok-keyword">return</span>;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>項目の有無が変わっていない場合は、スクロール位置も変更しない。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">この範囲では外部メソッド呼び出しより、値の確認・定義が中心。</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>emptyText.text = emptyMessage;</li><li>return;</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">039 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L509–525 — BuildNoPlacementMessage()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L509–525 — BuildNoPlacementMessage()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line"><span class="line-no">509</span><span class="line-src">            <span class="tok-comment">// 1.0はScrollRectの上端を表す。</span></span></span>
+<span class="code-line"><span class="line-no">510</span><span class="line-src">            scroll.verticalNormalizedPosition = <span class="tok-number">1f</span>;</span></span>
+<span class="code-line"><span class="line-no">511</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">512</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">513</span><span class="line-src">        <span class="tok-comment">/// &lt;summary&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">514</span><span class="line-src">        <span class="tok-comment">/// Placementが選択されていない理由を、現在のセル内容から利用者向け文言へ変換する。</span></span></span>
+<span class="code-line"><span class="line-no">515</span><span class="line-src">        <span class="tok-comment">/// 削除後にセル選択へ降格した場合も、次に何を選べばよいかを明示する。</span></span></span>
+<span class="code-line"><span class="line-no">516</span><span class="line-src">        <span class="tok-comment">/// &lt;/summary&gt;</span></span></span>
+<span class="code-line"><span class="line-no">517</span><span class="line-src">        <span class="tok-comment">/// &lt;returns&gt;未選択、空セル、単一Placement、複数Placementに対応する案内文。&lt;/returns&gt;</span></span></span>
+<span class="code-line is-focus"><span class="line-no">518</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">string</span> <span class="tok-function">BuildNoPlacementMessage</span>()</span></span>
+<span class="code-line"><span class="line-no">519</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">520</span><span class="line-src">            <span class="tok-type">EditSelection</span> selection = <span class="tok-type">Controller</span>.<span class="tok-type">Selection</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">521</span><span class="line-src">            <span class="tok-keyword">if</span> (!selection.<span class="tok-type">HasCell</span>)</span></span>
+<span class="code-line"><span class="line-no">522</span><span class="line-src">            {</span></span>
+<span class="code-line is-focus"><span class="line-no">523</span><span class="line-src">                <span class="tok-keyword">return</span></span></span>
+<span class="code-line"><span class="line-no">524</span><span class="line-src">                    <span class="tok-string">&quot;何も選択されていません\n&quot;</span> +</span></span>
+<span class="code-line"><span class="line-no">525</span><span class="line-src">                    <span class="tok-string">&quot;セルまたは配置物を選択してください&quot;</span>;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>1.0はScrollRectの上端を表す。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">BuildNoPlacementMessage</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>scroll.verticalNormalizedPosition = 1f;</li><li>return</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">040 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L526–542">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L526–542</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">526</span><span class="line-src">            }</span></span>
+<span class="code-line"><span class="line-no">527</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">528</span><span class="line-src">            <span class="tok-type">CellData</span> cell =</span></span>
+<span class="code-line"><span class="line-no">529</span><span class="line-src">                <span class="tok-type">Controller</span>.<span class="tok-type">Session</span>.<span class="tok-function">GetCell</span>(selection.<span class="tok-type">CellPosition</span>);</span></span>
+<span class="code-line"><span class="line-no">530</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">531</span><span class="line-src">            <span class="tok-keyword">int</span> placementCount = cell == <span class="tok-literal">null</span></span></span>
+<span class="code-line"><span class="line-no">532</span><span class="line-src">                ? <span class="tok-number">0</span></span></span>
+<span class="code-line"><span class="line-no">533</span><span class="line-src">                : (cell.terrain != <span class="tok-literal">null</span> ? <span class="tok-number">1</span> : <span class="tok-number">0</span>) +</span></span>
+<span class="code-line"><span class="line-no">534</span><span class="line-src">                  cell.decorations.<span class="tok-type">Count</span> +</span></span>
+<span class="code-line"><span class="line-no">535</span><span class="line-src">                  cell.gimmicks.<span class="tok-type">Count</span>;</span></span>
+<span class="code-line"><span class="line-no">536</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">537</span><span class="line-src">            <span class="tok-keyword">if</span> (placementCount == <span class="tok-number">0</span>)</span></span>
+<span class="code-line is-focus"><span class="line-no">538</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-string">&quot;このセルには配置物がありません&quot;</span>;</span></span>
+<span class="code-line"><span class="line-no">539</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">540</span><span class="line-src">            <span class="tok-keyword">if</span> (placementCount == <span class="tok-number">1</span>)</span></span>
+<span class="code-line"><span class="line-no">541</span><span class="line-src">            {</span></span>
+<span class="code-line is-focus"><span class="line-no">542</span><span class="line-src">                <span class="tok-keyword">return</span></span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。 この範囲は内部処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">GetCell</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return &quot;このセルには配置物がありません&quot;;</li><li>return</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">041 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L543–553 — SetOptionalRootActive()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L543–553 — SetOptionalRootActive()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">543</span><span class="line-src">                    <span class="tok-string">&quot;3Dビューの配置物を選択すると編集できます&quot;</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">544</span><span class="line-src">            }</span></span>
+<span class="code-line is-focus"><span class="line-no">545</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">546</span><span class="line-src">            <span class="tok-keyword">return</span></span></span>
+<span class="code-line"><span class="line-no">547</span><span class="line-src">                <span class="tok-string">&quot;上の一覧から編集する配置物を選択してください&quot;</span>;</span></span>
+<span class="code-line"><span class="line-no">548</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">549</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line"><span class="line-no">550</span><span class="line-src">        <span class="tok-comment">// 内容が無い Scroll は背景だけでも場所を取るため、枠ごと出し入れする。</span></span></span>
+<span class="code-line"><span class="line-no">551</span><span class="line-src">        <span class="tok-comment">// root 未配線の旧シーンでは何もせず、従来表示を維持する。</span></span></span>
+<span class="code-line is-focus"><span class="line-no">552</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">static</span> <span class="tok-keyword">void</span> <span class="tok-function">SetOptionalRootActive</span>(<span class="tok-type">GameObject</span> root, <span class="tok-keyword">bool</span> active)</span></span>
+<span class="code-line"><span class="line-no">553</span><span class="line-src">        {</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>内容が無い Scroll は背景だけでも場所を取るため、枠ごと出し入れする。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">SetOptionalRootActive</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">042 / 046</span></footer>
+  </section>
+<section class="slide slide-code" data-title="InspectorPanelBinder.cs L663–677 — BuildSelectionText()">
+    <header class="slide-head"><span class="kicker">J / 実コード</span><h2>InspectorPanelBinder.cs L663–677 — BuildSelectionText()</h2></header>
+    <div class="slide-body"><div class="code-layout"><div class="code-pane"><div class="code-caption"><span>Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</span><span>be793f9</span></div><pre class="code"><code><span class="code-line is-focus"><span class="line-no">663</span><span class="line-src">        <span class="tok-keyword">private</span> <span class="tok-keyword">string</span> <span class="tok-function">BuildSelectionText</span>()</span></span>
+<span class="code-line"><span class="line-no">664</span><span class="line-src">        {</span></span>
+<span class="code-line"><span class="line-no">665</span><span class="line-src">            <span class="tok-type">EditSelection</span> sel = <span class="tok-type">Controller</span>.<span class="tok-type">Selection</span>;</span></span>
+<span class="code-line"><span class="line-no">666</span><span class="line-src">            <span class="tok-keyword">if</span> (!sel.<span class="tok-type">HasCell</span>)</span></span>
+<span class="code-line is-focus"><span class="line-no">667</span><span class="line-src">                <span class="tok-keyword">return</span> <span class="tok-string">&quot;何も選択されていません&quot;</span>;</span></span>
+<span class="code-line is-focus"><span class="line-no">668</span><span class="line-src">&nbsp;</span></span>
+<span class="code-line is-focus"><span class="line-no">669</span><span class="line-src">            <span class="tok-keyword">return</span></span></span>
+<span class="code-line is-focus"><span class="line-no">670</span><span class="line-src">                $<span class="tok-string">&quot;選択セル: &quot;</span> +</span></span>
+<span class="code-line"><span class="line-no">671</span><span class="line-src">                $<span class="tok-string">&quot;({sel.CellPosition.x}, &quot;</span> +</span></span>
+<span class="code-line"><span class="line-no">672</span><span class="line-src">                $<span class="tok-string">&quot;{sel.CellPosition.y}, &quot;</span> +</span></span>
+<span class="code-line"><span class="line-no">673</span><span class="line-src">                $<span class="tok-string">&quot;{sel.CellPosition.z})&quot;</span>;</span></span>
+<span class="code-line"><span class="line-no">674</span><span class="line-src">        }</span></span>
+<span class="code-line"><span class="line-no">675</span><span class="line-src">    }</span></span>
+<span class="code-line"><span class="line-no">676</span><span class="line-src">}</span></span>
+<span class="code-line"><span class="line-no">677</span><span class="line-src">&nbsp;</span></span></code></pre></div><aside class="explain-pane"><div><h3>この範囲の役割</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。 この範囲はBuildSelectionText()の処理を構成する。</p></div><div><h3>処理の流れ</h3><ul class="compact-list"><li>前提条件または状態を分岐し、成立しない経路を早期に除外する。</li><li>この範囲で得た結果を呼び出し元へ返し、次の判断へ接続する。</li></ul></div><div><h3>主な呼び出し</h3><p class="mono-wrap">BuildSelectionText</p></div><div><h3>状態変更・戻り</h3><ul class="compact-list"><li>return &quot;何も選択されていません&quot;;</li><li>return</li></ul></div><div><h3>前後との関係</h3><p>選択あり／なしに応じたInspector内容を描画し、編集値をControllerへ渡す。</p></div></aside></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">043 / 046</span></footer>
+  </section>
+<section class="slide slide-summary" data-title="この機能を一文で捉える">
+    <header class="slide-head"><span class="kicker">J / まとめ</span><h2>この機能を一文で捉える</h2></header>
+    <div class="slide-body"><p class="hero-sentence">InspectorRootは未選択時も有効化し、内容の空状態表示とパネルの表示位置を別責務に分離する。 選択変更・削除・Undo/RedoではisCollapsedを変更せず、ユーザーの開閉意図を維持する。 折り畳みアニメーションが完了した後だけ再展開ハンドルを表示し、重なりを防ぐ。 RectTransformが無い場合は表示切替へフォールバックし、操作不能にならないようにする。</p><div class="summary-counts"><div><strong>2</strong><span>files</span></div><div><strong>25</strong><span>code pages</span></div><div><strong>46</strong><span>slides</span></div></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">044 / 046</span></footer>
+  </section>
+<section class="slide slide-check" data-title="理解確認">
+    <header class="slide-head"><span class="kicker">J / まとめ</span><h2>理解確認</h2></header>
+    <div class="slide-body"><ol class="check-list"><li>利用者操作は最初にどのクラスへ入り、最後にどの状態を変更するか。</li><li>各クラスの関係は、継承・フィールド保持・メソッド呼び出し・イベント通知のどれか。</li><li>失敗時はどこで早期終了し、どのデータや履歴を変更しないか。</li><li>同じ規則をUI・編集確定・保存検証で共有できているか。</li><li>黄色背景のコード行が、右側の解説のどの文に対応するか。</li></ol></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">045 / 046</span></footer>
+  </section>
+<section class="slide slide-sources" data-title="参照した正本">
+    <header class="slide-head"><span class="kicker">J / 出典</span><h2>参照した正本</h2></header>
+    <div class="slide-body"><div class="source-list"><p><strong>Git commits</strong><br>be793f9</p><p><strong>SelectionInspectorVisibilityBinder.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/SelectionInspectorVisibilityBinder.cs</p><p><strong>InspectorPanelBinder.cs</strong><br>be793f9:Assets/Feature/Scripts/Game/Stage/Ichimura/StageEditor/InspectorPanelBinder.cs</p></div></div>
+    <footer><span class="deck-name">J / Inspector常設化と明示的な開閉</span><span class="page-no">046 / 046</span></footer>
+  </section></main><script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const progress = document.querySelector('.progress');
+  const jump = (delta) => {
+    const current = slides.reduce((best, slide, index) => Math.abs(slide.getBoundingClientRect().top) < Math.abs(slides[best].getBoundingClientRect().top) ? index : best, 0);
+    slides[Math.max(0, Math.min(slides.length - 1, current + delta))].scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  document.querySelector('[data-prev]').addEventListener('click', () => jump(-1));
+  document.querySelector('[data-next]').addEventListener('click', () => jump(1));
+  document.querySelector('[data-home]').addEventListener('click', () => slides[0].scrollIntoView({behavior:'smooth'}));
+  addEventListener('keydown', (event) => {
+    if (['ArrowRight','ArrowDown','PageDown','j','J'].includes(event.key)) { event.preventDefault(); jump(1); }
+    if (['ArrowLeft','ArrowUp','PageUp','k','K'].includes(event.key)) { event.preventDefault(); jump(-1); }
+    if (event.key === 'Home') slides[0].scrollIntoView({behavior:'smooth'});
+    if (event.key === 'End') slides.at(-1).scrollIntoView({behavior:'smooth'});
+  });
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? scrollY / max * 100 : 100) + '%';
+  };
+  addEventListener('scroll', update, {passive:true}); update();
+})();
+</script></body></html>
